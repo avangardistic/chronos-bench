@@ -152,4 +152,13 @@ jobs:
           <h1>chronos-bench</h1>
           <p>Latest NTP leaderboard: <a href="api/latest.json">api/latest.json</a></p>
           <p>This snapshot reflects the <em>GitHub runner's</em> network, not yours.
-          Run <code>python
+          Run <code>python chronos-bench.py</code> locally for your own view.</p>
+          HTML
+
+      - name: Publish Pages snapshot
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./public
+          keep_files: true
