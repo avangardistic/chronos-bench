@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.venv/
+venv/
+
+# chronos-bench outputs
+results.json
+results.csv
+*.ntp.json
+
+# Worker
+worker/node_modules/
+worker/.wrangler/
+worker/.dev.vars
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
