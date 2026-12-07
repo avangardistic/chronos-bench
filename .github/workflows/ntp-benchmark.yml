@@ -1,0 +1,155 @@
+name: NTP Benchmark
+
+on:
+  schedule:
+    - cron: "17 */6 * * *"
+  repository_dispatch:
+    types: [ntp-bench]
+  workflow_dispatch:
+    inputs:
+      servers:
+        description: "Comma-separated hostnames (empty = built-in list)"
+        required: false
+        default: ""
+      probes:
+        description: "Probes per server (1-20)"
+        required: false
+        default: "3"
+      timeout:
+        description: "Per-address timeout in seconds (0.1-5)"
+        required: false
+        default: "1.5"
+      limit:
+        description: "Maximum built-in hosts (1-50; ignored with servers)"
+        required: false
+        default: "50"
+
+permissions:
+  contents: write
+
+# Serialize runs so concurrent API callers queue instead of spawning N runners.
+concurrency:
+  group: ntp-bench
+  cancel-in-progress: false
+
+jobs:
+  bench:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Resolve and validate inputs
+        id: in
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          DISPATCH_SERVERS: ${{ github.event.client_payload.servers }}
+          DISPATCH_PROBES: ${{ github.event.client_payload.probes }}
+          DISPATCH_TIMEOUT: ${{ github.event.client_payload.timeout }}
+          DISPATCH_LIMIT: ${{ github.event.client_payload.limit }}
+          FORM_SERVERS: ${{ inputs.servers }}
+          FORM_PROBES: ${{ inputs.probes }}
+          FORM_TIMEOUT: ${{ inputs.timeout }}
+          FORM_LIMIT: ${{ inputs.limit }}
+        run: |
+          python - <<'PY'
+          import os
+
+          def get(key, default):
+              return os.environ.get(key) or default
+
+          if os.environ["EVENT_NAME"] == "repository_dispatch":
+              servers = get("DISPATCH_SERVERS", "")
+              probes  = get("DISPATCH_PROBES", "3")
+              timeout = get("DISPATCH_TIMEOUT", "1.5")
+              limit   = get("DISPATCH_LIMIT", "50")
+          else:
+              servers = get("FORM_SERVERS", "")
+              probes  = get("FORM_PROBES", "3")
+              timeout = get("FORM_TIMEOUT", "1.5")
+              limit   = get("FORM_LIMIT", "50")
+
+          p = int(probes)
+          t = float(timeout)
+          n = int(limit)
+          if not 1 <= p <= 20:
+              raise SystemExit(f"probes out of range: {p}")
+          if not 0.1 <= t <= 5:
+              raise SystemExit(f"timeout out of range: {t}")
+          if not 1 <= n <= 50:
+              raise SystemExit(f"limit out of range: {n}")
+
+          hosts = [h.strip() for h in servers.split(",") if h.strip()]
+          if len(hosts) > 50:
+              raise SystemExit(f"at most 50 hosts per request (got {len(hosts)})")
+          # Cheap defense-in-depth: hostnames should be plain tokens.
+          for h in hosts:
+              if len(h) > 253 or any(c not in
+                      "abcdefghijklmnopqrstuvwxyz"
+                      "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+                      "0123456789.-:_" for c in h):
+                  raise SystemExit(f"invalid hostname token: {h!r}")
+
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as f:
+              f.write("servers<<END_SERVERS\n" + servers + "\nEND_SERVERS\n")
+              f.write(f"probes={p}\ntimeout={t}\nlimit={n}\n")
+          PY
+
+      - name: Run benchmark
+        env:
+          SERVERS: ${{ steps.in.outputs.servers }}
+          PROBES: ${{ steps.in.outputs.probes }}
+          TIMEOUT: ${{ steps.in.outputs.timeout }}
+          LIMIT: ${{ steps.in.outputs.limit }}
+        run: |
+          args=(--repeats "$PROBES" --timeout "$TIMEOUT" --workers 20
+                --json results.json --csv results.csv --quiet)
+          if [[ -n "$SERVERS" ]]; then
+            args+=(--servers "$SERVERS")
+          else
+            args+=(--limit "$LIMIT")
+          fi
+          python chronos-bench.py "${args[@]}"
+
+      - name: Add metadata
+        run: |
+          python - <<'PY'
+          import json, os, subprocess
+          from datetime import datetime, timezone
+
+          with open("results.json", encoding="utf-8") as f:
+              data = json.load(f)
+          data["generated_at"] = datetime.now(timezone.utc).isoformat()
+          data["commit"] = subprocess.check_output(
+              ["git", "rev-parse", "--short", "HEAD"], text=True).strip()
+          data["workflow_run_id"] = os.environ.get("GITHUB_RUN_ID", "")
+          data["repository"] = os.environ.get("GITHUB_REPOSITORY", "")
+          with open("results.json", "w", encoding="utf-8") as f:
+              json.dump(data, f, indent=2, allow_nan=False)
+          PY
+
+      - name: Upload artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: ntp-benchmark-${{ github.run_id }}
+          path: results.*
+          retention-days: 30
+
+      - name: Prepare Pages snapshot
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+        run: |
+          mkdir -p public/api
+          cp results.json public/api/latest.json
+          cp results.json "public/api/${GITHUB_SHA}.json"
+          cat > public/index.html <<HTML
+          <!doctype html>
+          <meta charset="utf-8">
+          <title>chronos-bench — latest snapshot</title>
+          <h1>chronos-bench</h1>
+          <p>Latest NTP leaderboard: <a href="api/latest.json">api/latest.json</a></p>
+          <p>This snapshot reflects the <em>GitHub runner's</em> network, not yours.
+          Run <code>python
