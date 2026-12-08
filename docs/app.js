@@ -789,8 +789,8 @@ function makeDetailDialog() {
 }
 
 function makeDispatchPanel(workerBase) {
-  const mount = document.getElementById("dispatch-mount");
-  if (!mount) return;
+  const anchor = document.querySelector(".controls-panel");
+  if (!anchor) return;
   const panel = document.createElement("section");
   panel.className = "dispatch-panel";
   panel.setAttribute("aria-labelledby", "dispatch-heading");
@@ -823,7 +823,7 @@ function makeDispatchPanel(workerBase) {
         <p id="dispatch-status" class="dispatch-status" role="status" aria-live="polite"></p>
       </div>
     </form>`;
-  mount.append(panel);
+  anchor.before(panel);
 
   const form = document.getElementById("dispatch-form");
   const submit = document.getElementById("dispatch-submit");
