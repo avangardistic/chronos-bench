@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore public NTP server measurements from the GitHub Actions runner, with transparent per-probe results and downloadable data.">
+  <meta name="theme-color" content="#f4f7fa">
+  <link rel="canonical" href="https://avangardistic.github.io/chronos-bench/">
+  <title>chronos-bench — NTP leaderboard</title>
+  <link rel="stylesheet" href="styles.css">
+  <noscript><style>.js-only { display: none !important; }</style></noscript>
+  <script src="config.js"></script>
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to leaderboard</a>
+  <header class="site-header">
+    <div class="page-shell">
+      <p class="eyebrow">chronos-bench · public NTP snapshot</p>
+      <h1>Find the time source that works for your network.</h1>
+      <p class="lede">Compare reachability, latency, jitter, offset, and loss. Every ranked value can be traced back to its individual probes.</p>
+      <p id="snapshot-meta" class="snapshot-meta js-only">Loading snapshot metadata…</p>
+      <div class="runner-warning" role="note">
+        <span class="warning-mark" aria-hidden="true">!</span>
+        <p><strong>Runner-perspective measurements:</strong> these numbers reflect the GitHub Actions runner’s network, not yours. Browsers cannot send NTP probes over UDP/123, so use the snapshot to compare this runner’s view—not as a recommendation for your local network.</p>
+      </div>
+      <div id="stale-warning" class="stale-warning js-only" role="status" hidden>
+        <span aria-hidden="true">⌛</span>
+        <p><strong>This snapshot is more than 24 hours old.</strong> Treat it as historical until the next run is published.</p>
+      </div>
+      <div class="snapshot-links">
+        <a href="api/latest.json">View latest snapshot JSON</a>
+        <a id="pinned-snapshot-link" class="js-only" href="api/latest.json" hidden>View this pinned snapshot</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="page-shell">
+    <section class="controls-panel js-only" aria-labelledby="filters-heading">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Explore the snapshot</p>
+          <h2 id="filters-heading">Leaderboard filters</h2>
+        </div>
+        <button id="reset-filters" class="button button-secondary" type="button">Reset filters</button>
+      </div>
+      <div class="filter-grid">
+        <div class="filter-field search-field">
+          <label for="hostname-filter">Filter by hostname</label>
+          <input id="hostname-filter" name="hostname" type="search" autocomplete="off" placeholder="e.g. time.google.com">
+        </div>
+        <fieldset class="filter-field strata-field">
+          <legend>Stratum</legend>
+          <div class="checkbox-row">
+            <label><input type="checkbox" name="stratum" value="1" checked> 1</label>
+            <label><input type="checkbox" name="stratum" value="2" checked> 2</label>
+            <label><input type="checkbox" name="stratum" value="3" checked> 3</label>
+            <label><input type="checkbox" name="stratum" value="4+" checked> 4+</label>
+          </div>
+          <p class="field-help">Hosts without a timing sample stay visible.</p>
+        </fieldset>
+        <div class="filter-field checkbox-field">
+          <label for="zero-loss-filter"><input id="zero-loss-filter" type="checkbox"> Only servers with 0% loss</label>
+        </div>
+        <div class="filter-field rtt-field">
+          <label for="rtt-filter">Only servers with median RTT ≤ <output id="rtt-output" for="rtt-filter">no limit</output></label>
+          <input id="rtt-filter" type="range" min="0" max="100" step="1" value="100" aria-describedby="rtt-help">
+          <p id="rtt-help" class="field-help">Move left to set a limit. Unmeasured hosts remain visible.</p>
+        </div>
+      </div>
+      <p id="filter-share-hint" class="field-help">Filters are saved in this page’s URL so you can share the current view.</p>
+    </section>
+
+    <section class="leaderboard-section js-only" aria-labelledby="leaderboard-heading">
+      <div class="section-heading leaderboard-heading">
+        <div>
+          <p class="eyebrow">Per-run results</p>
+          <h2 id="leaderboard-heading">NTP server leaderboard</h2>
+        </div>
+        <div class="export-actions" aria-label="Export current view">
+          <button id="export-csv" class="button button-primary" type="button" disabled>Download CSV</button>
+          <button id="export-json" class="button button-secondary" type="button" disabled>Download JSON</button>
+        </div>
+      </div>
+      <p id="live-status" class="live-status" role="status" aria-live="polite">Loading the latest snapshot…</p>
+      <div class="table-wrap">
+        <table id="leaderboard-table" class="leaderboard-table">
+          <caption class="visually-hidden">NTP servers, ordered by composite score. Activate a server row to inspect every raw probe.</caption>
+          <thead>
+            <tr>
+              <th scope="col" aria-sort="none"><button type="button" class="sort-button" data-sort="rank">Rank</button></th>
+              <th scope="col" aria-sort="none"><button type="button" class="sort-button" data-sort="server">Server</button></th>
+              <th scope="col" aria-sort="none"><button type="button" class="sort-button" data-sort="signals">Signals</button></th>
+              <th scope="col" aria-sort="none"><button type="button" class="sort-button" data-sort="stratum">Stratum</button></th>
+              <th scope="col" aria-sort="none"><button type="button" class="sort-button" data-sort="medianRttMs">Median RTT</button></th>
+              <th scope="col" aria-sort="none"><button type="button" class="sort-button" data-sort="rttJitterMs">RTT jitter</button></th>
+              <th scope="col" aria-sort="none"><button type="button" class="sort-button" data-sort="medianOffsetMs">Median offset</button></th>
+              <th scope="col" aria-sort="none"><button type="button" class="sort-button" data-sort="offsetJitterMs">Offset jitter</button></th>
+              <th scope="col" aria-sort="none"><button type="button" class="sort-button" data-sort="lossPct">Loss</button></th>
+              <th scope="col" aria-sort="ascending"><button type="button" class="sort-button" data-sort="scoreMs" aria-label="Score, lowest first">Score</button></th>
+              <th scope="col" aria-sort="none"><button type="button" class="sort-button" data-sort="samples">Samples</button></th>
+            </tr>
+          </thead>
+          <tbody id="leaderboard-body">
+            <tr><td class="empty-cell" colspan="11">Loading snapshot data…</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">Lower score is better, but it is a heuristic—not a trust or security rating. KoD and unsynchronized replies count as received for reachability, as in the CLI.</p>
+    </section>
+
+    <section class="charts-section js-only" aria-labelledby="charts-heading">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Visual comparison</p>
+          <h2 id="charts-heading">Latency and stability</h2>
+        </div>
+      </div>
+      <div class="chart-grid">
+        <figure class="chart-card">
+          <figcaption>
+            <strong>Median RTT · top 20 by score</strong>
+            <span>Shorter bars mean lower round-trip time.</span>
+          </figcaption>
+          <svg id="rtt-chart" class="chart" viewBox="0 0 760 200" role="img" aria-label="Horizontal bar chart of median round-trip time for the top 20 visible servers by score"></svg>
+        </figure>
+        <figure class="chart-card">
+          <figcaption>
+            <strong>RTT vs. offset jitter</strong>
+            <span>Top-left means fast but noisy; lower-right means slower but steadier.</span>
+          </figcaption>
+          <svg id="scatter-chart" class="chart" viewBox="0 0 760 360" role="img" aria-label="Scatter plot comparing median round-trip time and offset jitter for visible servers"></svg>
+        </figure>
+      </div>
+    </section>
+
+    <section class="method-section js-only" aria-labelledby="method-heading">
+      <h2 id="method-heading">How to read this</h2>
+      <p>Median RTT and offset come from the CLI’s four-timestamp NTP calculation. Jitter is population standard deviation across successful samples. Loss is failed probes divided by requested probes; KoD and unsynchronized replies count as received, but do not contribute timing samples.</p>
+      <p>The composite score is <code>median RTT + 0.5 × RTT jitter + 0.5 × offset jitter + 10 × loss%</code>. A low score only describes this runner, this time, and this set of probes. Run <code>python chronos-bench.py</code> from your own network before choosing fleet time sources.</p>
+    </section>
+
+    <div id="drawer-mount" class="js-only"></div>
+  </main>
+
+  <noscript>
+    <section class="page-shell noscript-section" aria-labelledby="noscript-heading">
+      <h2 id="noscript-heading">Latest published snapshot (JavaScript disabled)</h2>
+      <p id="noscript-snapshot-meta">Snapshot from 2026-12-08T10:59:08.797766+00:00 (UTC), runner commit fa40122. <a href="api/latest.json">Open the raw snapshot JSON</a>.</p>
+      <p class="runner-warning-text"><strong>These numbers reflect the GitHub Actions runner’s network, not yours.</strong> Browsers cannot send NTP probes over UDP/123.</p>
+      <div class="table-wrap">
+        <!-- NOSCRIPT_TABLE_START -->
+<table class="leaderboard-table noscript-table"><caption>Latest ranked NTP servers. Detailed per-probe data is available in the linked JSON snapshot.</caption><thead><tr><th scope="col">Rank</th><th scope="col">Server</th><th scope="col">Stratum</th><th scope="col">Median RTT (ms)</th><th scope="col">RTT jitter (ms)</th><th scope="col">Median offset (ms)</th><th scope="col">Offset jitter (ms)</th><th scope="col">Loss (%)</th><th scope="col">Score</th><th scope="col">Samples</th></tr></thead><tbody><tr><td data-label="Rank">1</td><td data-label="Server">time.cloudflare.com</td><td data-label="Stratum">3</td><td data-label="Median RTT (ms)">7.20</td><td data-label="RTT jitter (ms)">2.47</td><td data-label="Median offset (ms)">-0.71</td><td data-label="Offset jitter (ms)">0.29</td><td data-label="Loss (%)">0%</td><td data-label="Score">8.58</td><td data-label="Samples">3 / 3</td></tr><tr><td data-label="Rank">2</td><td data-label="Server">time3.facebook.com</td><td data-label="Stratum">1</td><td data-label="Median RTT (ms)">10.29</td><td data-label="RTT jitter (ms)">2.07</td><td data-label="Median offset (ms)">1.51</td><td data-label="Offset jitter (ms)">0.92</td><td data-label="Loss (%)">0%</td><td data-label="Score">11.79</td><td data-label="Samples">3 / 3</td></tr><tr><td data-label="Rank">3</td><td data-label="Server">time3.google.com</td><td data-label="Stratum">1</td><td data-label="Median RTT (ms)">11.63</td><td data-label="RTT jitter (ms)">0.70</td><td data-label="Median offset (ms)">-0.46</td><td data-label="Offset jitter (ms)">0.35</td><td data-label="Loss (%)">0%</td><td data-label="Score">12.15</td><td data-label="Samples">3 / 3</td></tr><tr><td data-label="Rank">4</td><td data-label="Server">time4.google.com</td><td data-label="Stratum">1</td><td data-label="Median RTT (ms)">12.24</td><td data-label="RTT jitter (ms)">0.39</td><td data-label="Median offset (ms)">-0.19</td><td data-label="Offset jitter (ms)">0.11</td><td data-label="Loss (%)">0%</td><td data-label="Score">12.50</td><td data-label="Samples">3 / 3</td></tr><tr><td data-label="Rank">5</td><td data-label="Server">time1.google.com</td><td data-label="Stratum">1</td><td data-label="Median RTT (ms)">12.34</td><td data-label="RTT jitter (ms)">0.38</td><td data-label="Median offset (ms)">-1.07</td><td data-label="Offset jitter (ms)">0.66</td><td data-label="Loss (%)">0%</td><td data-label="Score">12.85</td><td data-label="Samples">3 / 3</td></tr><tr><td data-label="Rank">6</td><td data-label="Server">time2.google.com</td><td data-label="Stratum">1</td><td data-label="Median RTT (ms)">11.60</td><td data-label="RTT jitter (ms)">2.79</td><td data-label="Median offset (ms)">-0.26</td><td data-label="Offset jitter (ms)">0.17</td><td data-label="Loss (%)">0%</td><td data-label="Score">13.08</td><td data-label="Samples">3 / 3</td></tr><tr><td data-label="Rank">7</td><td data-label="Server">time.android.com</td><td data-label="Stratum">1</td><td data-label="Median RTT (ms)">13.73</td><td data-label="RTT jitter (ms)">0.71</td><td data-label="Median offset (ms)">0.43</td><td data-label="Offset jitter (ms)">0.10</td><td data-label="Loss (%)">0%</td><td data-label="Score">14.14</td><td data-label="Samples">3 / 3</td></tr><tr><td data-label="Rank">8</td><td data-label="Server">time.google.com</td><td data-label="Stratum">1</td><td data-label="Median RTT (ms)">12.49</td><td data-label="RTT jitter (ms)">2.15</td><td data-label="Median offset (ms)">0.04</td><td data-label="Offset jitter (ms)">1.27</td><td data-label="Loss (%)">0%</td><td data-label="Score">14.20</td><td data-label="Samples">3 / 3</td></tr><tr><td data-label="Rank">9</td><td data-label="Server">time-macos.apple.com</td><td data-label="Stratum">1</td><td data-label="Median RTT (ms)">26.31</td><td data-label="RTT jitter (ms)">2.50</td><td data-label="Median offset (ms)">0.09</td><td data-label="Offset jitter (ms)">1.52</td><td data-label="Loss (%)">0%</td><td data-label="Score">28.32</td><td data-label="Samples">3 / 3</td></tr><tr><td data-label="Rank">10</td><td data-label="Server">time.apple.com</td><td data-label="Stratum">1</td><td data-label="Median RTT (ms)">27.01</td><td data-label="RTT jitter (ms)">1.93</td><td data-label="Median offset (ms)">-0.93</td><td data-label="Offset jitter (ms)">1.52</td><td data-label="Loss (%)">0%</td><td data-label="Score">28.73</td><td data-label="Samples">3 / 3</td></tr><tr><td data-label="Rank">11</td><td data-label="Server">time-ios.apple.com</td><td data-label="Stratum">1</td><td data-label="Median RTT (ms)">28.28</td><td data-label="RTT jitter (ms)">2.07</td><td data-label="Median offset (ms)">2.46</td><td data-label="Offset jitter (ms)">1.10</td><td data-label="Loss (%)">0%</td><td data-label="Score">29.86</td><td data-label="Samples">3 / 3</td></tr><tr><td data-label="Rank">12</td><td data-label="Server">time-d-b.nist.gov</td><td data-label="Stratum">1</td><td data-label="Median RTT (ms)">31.00</td><td data-label="RTT jitter (ms)">0.75</td><td data-label="Median offset (ms)">1.67</td><td data-label="Offset jitter (ms)">0.12</td><td data-label="Loss (%)">0%</td><td data-label="Score">31.43</td><td data-label="Samples">3 / 3</td></tr><tr><td data-label="Rank">13</td><td data-label="Server">time-b-wwv.nist.gov</td><td data-label="Stratum">1</td><td data-label="Median RTT (ms)">31.38</td><td data-label="RTT jitter (ms)">0.10</td><td data-label="Median offset (ms)">0.74</td><td data-label="Offset jitter (ms)">0.20</td><td data-label="Loss (%)">0%</td><td data-label="Score">31.53</td><td data-label="Samples">3 / 3</td></tr><tr><td data-label="Rank">14</td><td data-label="Server">time.euro.apple.com</td><td data-label="Stratum">1</td><td data-label="Median RTT (ms)">27.86</td><td data-label="RTT jitter (ms)">5.29</td><td data-label="Median offset (ms)">0.71</td><td data-label="Offset jitter (ms)">3.32</td><td data-label="Loss (%)">0%</td><td data-label="Score">32.17</td><td data-label="Samples">3 / 3</td></tr><tr><td data-label="Rank">15</td><td data-label="Server">time-e-b.nist.gov</td><td data-label="Stratum">1</td><td data-label="Median RTT (ms)">31.95</td><td data-label="RTT jitter (ms)">1.66</td><td data-label="Median offset (ms)">1.82</td><td data-label="Offset jitter (ms)">0.79</td><td data-label="Loss (%)">0%</td><td data-label="Score">33.17</td><td data-label="Samples">3 / 3</td></tr><tr><td data-label="Rank">16</td><td data-label="Server">time-a-wwv.nist.gov</td><td data-label="Stratum">1</td><td data-label="Median RTT (ms)">32.88</td><td data-label="RTT jitter (ms)">0.85</td><td data-label="Median offset (ms)">-0.04</td><td data-label="Offset jitter (ms)">0.47</td><td data-label="Loss (%)">0%</td><td data-label="Score">33.55</td><td data-label="Samples">3 / 3</td></tr><tr><td data-label="Rank">17</td><td data-label="Server">time-b-b.nist.gov</td><td data-label="Stratum">1</td><td data-label="Median RTT (ms)">31.58</td><td data-label="RTT jitter (ms)">2.67</td><td data-label="Median offset (ms)">1.28</td><td data-label="Offset jitter (ms)">1.86</td><td data-label="Loss (%)">0%</td><td data-label="Score">33.84</td><td data-label="Samples">3 / 3</td></tr><tr><td data-label="Rank">18</td><td data-label="Server">time.nist.gov</td><td data-label="Stratum">1</td><td data-label="Median RTT (ms)">32.82</td><td data-label="RTT jitter (ms)">1.46</td><td data-label="Median offset (ms)">1.41</td><td data-label="Offset jitter (ms)">0.83</td><td data-label="Loss (%)">0%</td><td data-label="Score">33.97</td><td data-label="Samples">3 / 3</td></tr><tr><td data-label="Rank">19</td><td data-label="Server">time-d-wwv.nist.gov</td><td data-label="Stratum">1</td><td data-label="Median RTT (ms)">33.87</td><td data-label="RTT jitter (ms)">1.46</td><td data-label="Median offset (ms)">0.53</td><td data-label="Offset jitter (ms)">1.20</td><td data-label="Loss (%)">0%</td><td data-label="Score">35.20</td><td data-label="Samples">3 / 3</td></tr><tr><td data-label="Rank">20</td><td data-label="Server">time5.facebook.com</td><td data-label="Stratum">1</td><td data-label="Median RTT (ms)">34.71</td><td data-label="RTT jitter (ms)">1.72</td><td data-label="Median offset (ms)">-0.99</td><td data-label="Offset jitter (ms)">0.52</td><td data-label="Loss (%)">0%</td><td data-label="Score">35.82</td><td data-label="Samples">3 / 3</td></tr><tr><td data-label="Rank">21</td><td data-label="Server">time-a-b.nist.gov</td><td data-label="Stratum">1</td><td data-label="Median RTT (ms)">36.58</td><td data-label="RTT jitter (ms)">0.67</td><td data-label="Median offset (ms)">-1.52</td><td data-label="Offset jitter (ms)">3.17</td><td data-label="Loss (%)">0%</td><td data-label="Score">38.50</td><td data-label="Samples">3 / 3</td></tr><tr><td data-label="Rank">22</td><td data-label="Server">time-c-b.nist.gov</td><td data-label="Stratum">1</td><td data-label="Median RTT (ms)">37.52</td><td data-label="RTT jitter (ms)">1.66</td><td data-label="Median offset (ms)">-2.17</td><td data-label="Offset jitter (ms)">0.93</td><td data-label="Loss (%)">0%</td><td data-label="Score">38.81</td><td data-label="Samples">3 / 3</td></tr><tr><td data-label="Rank">23</td><td data-label="Server">time-c-wwv.nist.gov</td><td data-label="Stratum">1</td><td data-label="Median RTT (ms)">37.81</td><td data-label="RTT jitter (ms)">1.43</td><td data-label="Median offset (ms)">0.46</td><td data-label="Offset jitter (ms)">0.68</td><td data-label="Loss (%)">0%</td><td data-label="Score">38.86</td><td data-label="Samples">3 / 3</td></tr><tr><td data-label="Rank">24</td><td data-label="Server">time.windows.com</td><td data-label="Stratum">4</td><td data-label="Median RTT (ms)">38.35</td><td data-label="RTT jitter (ms)">1.95</td><td data-label="Median offset (ms)">-0.27</td><td data-label="Offset jitter (ms)">0.98</td><td data-label="Loss (%)">0%</td><td data-label="Score">39.82</td><td data-label="Samples">3 / 3</td></tr><tr><td data-label="Rank">25</td><td data-label="Server">0.amazon.pool.ntp.org</td><td data-label="Stratum">3</td><td data-label="Median RTT (ms)">44.95</td><td data-label="RTT jitter (ms)">0.96</td><td data-label="Median offset (ms)">0.56</td><td data-label="Offset jitter (ms)">0.45</td><td data-label="Loss (%)">0%</td><td data-label="Score">45.65</td><td data-label="Samples">3 / 3</td></tr><tr><td data-label="Rank">26</td><td data-label="Server">time4.facebook.com</td><td data-label="Stratum">1</td><td data-label="Median RTT (ms)">44.42</td><td data-label="RTT jitter (ms)">2.13</td><td data-label="Median offset (ms)">-2.62</td><td data-label="Offset jitter (ms)">1.21</td><td data-label="Loss (%)">0%</td><td data-label="Score">46.09</td><td data-label="Samples">3 / 3</td></tr><tr><td data-label="Rank">27</td><td data-label="Server">time1.facebook.com</td><td data-label="Stratum">1</td><td data-label="Median RTT (ms)">45.92</td><td data-label="RTT jitter (ms)">1.95</td><td data-label="Median offset (ms)">-4.17</td><td data-label="Offset jitter (ms)">0.50</td><td data-label="Loss (%)">0%</td><td data-label="Score">47.15</td><td data-label="Samples">3 / 3</td></tr><tr><td data-label="Rank">28</td><td data-label="Server">3.amazon.pool.ntp.org</td><td data-label="Stratum">2</td><td data-label="Median RTT (ms)">56.42</td><td data-label="RTT jitter (ms)">2.43</td><td data-label="Median offset (ms)">5.75</td><td data-label="Offset jitter (ms)">1.88</td><td data-label="Loss (%)">0%</td><td data-label="Score">58.57</td><td data-label="Samples">3 / 3</td></tr><tr><td data-label="Rank">29</td><td data-label="Server">2.amazon.pool.ntp.org</td><td data-label="Stratum">2</td><td data-label="Median RTT (ms)">61.26</td><td data-label="RTT jitter (ms)">1.12</td><td data-label="Median offset (ms)">1.01</td><td data-label="Offset jitter (ms)">0.49</td><td data-label="Loss (%)">0%</td><td data-label="Score">62.06</td><td data-label="Samples">3 / 3</td></tr><tr><td data-label="Rank">30</td><td data-label="Server">time.aws.com</td><td data-label="Stratum">4</td><td data-label="Median RTT (ms)">65.54</td><td data-label="RTT jitter (ms)">0.88</td><td data-label="Median offset (ms)">1.27</td><td data-label="Offset jitter (ms)">0.52</td><td data-label="Loss (%)">0%</td><td data-label="Score">66.25</td><td data-label="Samples">3 / 3</td></tr><tr><td data-label="Rank">31</td><td data-label="Server">time-d-g.nist.gov</td><td data-label="Stratum">1</td><td data-label="Median RTT (ms)">74.98</td><td data-label="RTT jitter (ms)">0.93</td><td data-label="Median offset (ms)">1.23</td><td data-label="Offset jitter (ms)">0.47</td><td data-label="Loss (%)">0%</td><td data-label="Score">75.68</td><td data-label="Samples">3 / 3</td></tr><tr><td data-label="Rank">32</td><td data-label="Server">time-c-g.nist.gov</td><td data-label="Stratum">1</td><td data-label="Median RTT (ms)">74.41</td><td data-label="RTT jitter (ms)">2.54</td><td data-label="Median offset (ms)">0.97</td><td data-label="Offset jitter (ms)">0.92</td><td data-label="Loss (%)">0%</td><td data-label="Score">76.14</td><td data-label="Samples">3 / 3</td></tr><tr><td data-label="Rank">33</td><td data-label="Server">time-e-g.nist.gov</td><td data-label="Stratum">1</td><td data-label="Median RTT (ms)">74.36</td><td data-label="RTT jitter (ms)">3.17</td><td data-label="Median offset (ms)">1.24</td><td data-label="Offset jitter (ms)">1.79</td><td data-label="Loss (%)">0%</td><td data-label="Score">76.84</td><td data-label="Samples">3 / 3</td></tr><tr><td data-label="Rank">34</td><td data-label="Server">time-b-g.nist.gov</td><td data-label="Stratum">1</td><td data-label="Median RTT (ms)">78.62</td><td data-label="RTT jitter (ms)">2.66</td><td data-label="Median offset (ms)">0.38</td><td data-label="Offset jitter (ms)">1.89</td><td data-label="Loss (%)">0%</td><td data-label="Score">80.90</td><td data-label="Samples">3 / 3</td></tr><tr><td data-label="Rank">35</td><td data-label="Server">time-a-g.nist.gov</td><td data-label="Stratum">1</td><td data-label="Median RTT (ms)">81.55</td><td data-label="RTT jitter (ms)">5.96</td><td data-label="Median offset (ms)">5.09</td><td data-label="Offset jitter (ms)">2.84</td><td data-label="Loss (%)">0%</td><td data-label="Score">85.95</td><td data-label="Samples">3 / 3</td></tr><tr><td data-label="Rank">36</td><td data-label="Server">amazon.pool.ntp.org</td><td data-label="Stratum">3</td><td data-label="Median RTT (ms)">83.66</td><td data-label="RTT jitter (ms)">6.83</td><td data-label="Median offset (ms)">2.14</td><td data-label="Offset jitter (ms)">1.87</td><td data-label="Loss (%)">0%</td><td data-label="Score">88.01</td><td data-label="Samples">3 / 3</td></tr><tr><td data-label="Rank">37</td><td data-label="Server">time2.facebook.com</td><td data-label="Stratum">1</td><td data-label="Median RTT (ms)">135.33</td><td data-label="RTT jitter (ms)">3.16</td><td data-label="Median offset (ms)">-8.99</td><td data-label="Offset jitter (ms)">0.87</td><td data-label="Loss (%)">0%</td><td data-label="Score">137.34</td><td data-label="Samples">3 / 3</td></tr><tr><td data-label="Rank">38</td><td data-label="Server">time.facebook.com</td><td data-label="Stratum">1</td><td data-label="Median RTT (ms)">137.02</td><td data-label="RTT jitter (ms)">0.05</td><td data-label="Median offset (ms)">-9.71</td><td data-label="Offset jitter (ms)">27.37</td><td data-label="Loss (%)">0%</td><td data-label="Score">150.73</td><td data-label="Samples">3 / 3</td></tr><tr><td data-label="Rank">39</td><td data-label="Server">1.amazon.pool.ntp.org</td><td data-label="Stratum">2</td><td data-label="Median RTT (ms)">170.05</td><td data-label="RTT jitter (ms)">1.17</td><td data-label="Median offset (ms)">-1.61</td><td data-label="Offset jitter (ms)">0.56</td><td data-label="Loss (%)">0%</td><td data-label="Score">170.92</td><td data-label="Samples">3 / 3</td></tr></tbody></table>
+<!-- NOSCRIPT_TABLE_END -->
+      </div>
+    </section>
+  </noscript>
+
+  <footer class="site-footer">
+    <div class="page-shell footer-inner">
+      <p>Free, static, and privacy-friendly. No analytics, cookies, or visitor tokens.</p>
+      <nav aria-label="Project documentation">
+        <a href="https://github.com/avangardistic/chronos-bench">Source</a>
+        <a href="https://github.com/avangardistic/chronos-bench/blob/main/ROADMAP.md">Roadmap</a>
+      </nav>
+    </div>
+  </footer>
+
+
+</body>
+</html>
