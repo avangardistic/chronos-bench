@@ -15,6 +15,14 @@ const MAX_PROBES = 20;
 const MAX_TIMEOUT = 5.0;
 const RATE_WINDOW_MS = 5 * 60 * 1000; // 1 dispatch / 5 min / IP
 
+async function rateLimitKey(ip) {
+  // KV never contains a plain client IP; the digest expires after 10 minutes.
+  const bytes = new TextEncoder().encode(ip);
+  const digest = await crypto.subtle.digest("SHA-256", bytes);
+  const hex = Array.from(new Uint8Array(digest), (byte) => byte.toString(16).padStart(2, "0")).join("");
+  return `rl:${hex}`;
+}
+
 const CORS = {
   "access-control-allow-origin": "*",
   "access-control-allow-methods": "GET, POST, OPTIONS",
@@ -40,10 +48,10 @@ export default {
 
     if (url.pathname === "/latest" && req.method === "GET") {
       const target = `https://${env.GH_OWNER}.github.io/${env.GH_REPO}/api/latest.json`;
-      const r = await fetch(target, { cf: { cacheTtl: 60 } });
+      const r = await fetch(target, { cf: { cacheTtl: 0 } });
       return new Response(r.body, {
         status: r.status,
-        headers: { ...CORS, "content-type": "application/json" },
+        headers: { ...CORS, "content-type": "application/json", "cache-control": "no-store" },
       });
     }
 
@@ -85,7 +93,7 @@ export default {
 
       // Per-IP rate limit via KV.
       const ip = req.headers.get("cf-connecting-ip") || "unknown";
-      const key = `rl:${ip}`;
+      const key = await rateLimitKey(ip);
       const last = await env.RATE.get(key);
       if (last && Date.now() - Number(last) < RATE_WINDOW_MS) {
         const retry = Math.ceil(

@@ -1,0 +1,122 @@
+{
+  "hosts_tested": 3,
+  "repeats": 3,
+  "responding_hosts": 2,
+  "generated_at_unix": 1796667300.0,
+  "results": [
+    {
+      "server": "kod.example.net",
+      "sample": 1,
+      "ok": false,
+      "rtt_ms": null,
+      "offset_ms": null,
+      "stratum": 0,
+      "error_kind": "kiss_o_death",
+      "detail": "kiss-o'-death/unsynchronized (RATE)"
+    },
+    {
+      "server": "kod.example.net",
+      "sample": 2,
+      "ok": false,
+      "rtt_ms": null,
+      "offset_ms": null,
+      "stratum": null,
+      "error_kind": "timeout",
+      "detail": "timed out"
+    },
+    {
+      "server": "kod.example.net",
+      "sample": 3,
+      "ok": false,
+      "rtt_ms": null,
+      "offset_ms": null,
+      "stratum": 16,
+      "error_kind": "unsynchronized",
+      "detail": "unsynchronized stratum 16"
+    },
+    {
+      "server": "time.alpha.example.net",
+      "sample": 1,
+      "ok": true,
+      "rtt_ms": 10.0,
+      "offset_ms": 0.5,
+      "stratum": 2,
+      "error_kind": null,
+      "detail": "NTP response; 192.0.2.10"
+    },
+    {
+      "server": "time.alpha.example.net",
+      "sample": 2,
+      "ok": true,
+      "rtt_ms": 12.0,
+      "offset_ms": 1.5,
+      "stratum": 2,
+      "error_kind": null,
+      "detail": "NTP response; 192.0.2.10"
+    },
+    {
+      "server": "time.alpha.example.net",
+      "sample": 3,
+      "ok": false,
+      "rtt_ms": null,
+      "offset_ms": null,
+      "stratum": null,
+      "error_kind": "timeout",
+      "detail": "timed out"
+    },
+    {
+      "server": "time.beta.example.net",
+      "sample": 1,
+      "ok": true,
+      "rtt_ms": 4.0,
+      "offset_ms": 0.1,
+      "stratum": 1,
+      "error_kind": null,
+      "detail": "NTP response; 192.0.2.20"
+    },
+    {
+      "server": "time.beta.example.net",
+      "sample": 2,
+      "ok": true,
+      "rtt_ms": 4.0,
+      "offset_ms": 0.2,
+      "stratum": 1,
+      "error_kind": null,
+      "detail": "NTP response; 192.0.2.20"
+    },
+    {
+      "server": "time.beta.example.net",
+      "sample": 3,
+      "ok": true,
+      "rtt_ms": 6.0,
+      "offset_ms": 0.3,
+      "stratum": 1,
+      "error_kind": null,
+      "detail": "NTP response; 192.0.2.20"
+    }
+  ],
+  "ranked_summary": [
+    {
+      "server": "time.beta.example.net",
+      "score_ms": 4.512,
+      "median_rtt_ms": 4.0,
+      "rtt_jitter_ms": 0.943,
+      "median_offset_ms": 0.2,
+      "successes": 3,
+      "attempts": 3
+    },
+    {
+      "server": "time.alpha.example.net",
+      "score_ms": 344.583,
+      "median_rtt_ms": 11.0,
+      "rtt_jitter_ms": 1.0,
+      "median_offset_ms": 1.0,
+      "successes": 2,
+      "attempts": 3
+    }
+  ],
+  "generated_at": "2026-12-07T18:15:00+00:00",
+  "commit": "sample123",
+  "workflow_run_id": "123456789",
+  "repository": "avangardistic/chronos-bench"
+}
