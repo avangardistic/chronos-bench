@@ -4,11 +4,16 @@ Run:  python -m unittest discover -s tests -v
 """
 from __future__ import annotations
 
+import contextlib
 import importlib.util
+import io
+import json
 import pathlib
 import struct
 import sys
+import tempfile
 import unittest
+from unittest.mock import patch
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 
@@ -19,6 +24,8 @@ def _load_module():
     )
     module = importlib.util.module_from_spec(spec)
     assert spec.loader is not None
+    # dataclasses resolve the defining module through sys.modules while loading.
+    sys.modules[spec.name] = module
     spec.loader.exec_module(module)
     return module
 
@@ -105,6 +112,37 @@ class TestModuleShape(unittest.TestCase):
 
     def test_epoch_constant(self):
         self.assertEqual(cb.NTP_EPOCH, 2_208_988_800)
+
+
+class TestJsonSchema(unittest.TestCase):
+    def test_cli_json_schema_is_stable(self):
+        with tempfile.TemporaryDirectory() as directory:
+            output = pathlib.Path(directory) / "results.json"
+            result = cb.Result("fixture.example", 10.0, 1.0, 2, "ok", None, 1)
+            with patch.object(cb, "ntp_query", return_value=result), contextlib.redirect_stdout(io.StringIO()):
+                exit_code = cb.main([
+                    "--servers", "fixture.example", "--repeats", "1", "--workers", "1",
+                    "--quiet", "--json", str(output),
+                ])
+            self.assertEqual(exit_code, 0)
+            payload = json.loads(output.read_text(encoding="utf-8"))
+        self.assertEqual(
+            set(payload),
+            {"hosts_tested", "repeats", "responding_hosts", "generated_at_unix", "results", "ranked_summary"},
+        )
+        self.assertEqual(
+            set(payload["results"][0]),
+            {"server", "sample", "ok", "rtt_ms", "offset_ms", "stratum", "error_kind", "detail"},
+        )
+        self.assertEqual(
+            set(payload["ranked_summary"][0]),
+            {"server", "score_ms", "median_rtt_ms", "rtt_jitter_ms", "median_offset_ms", "successes", "attempts"},
+        )
+
+    def test_committed_fixture_is_cli_json_plus_action_metadata(self):
+        fixture = json.loads((ROOT / "tests/fixtures/sample_results.json").read_text(encoding="utf-8"))
+        self.assertTrue({"hosts_tested", "repeats", "responding_hosts", "generated_at_unix", "results", "ranked_summary"} <= set(fixture))
+        self.assertTrue({"generated_at", "commit", "workflow_run_id", "repository"} <= set(fixture))
 
 
 if __name__ == "__main__":

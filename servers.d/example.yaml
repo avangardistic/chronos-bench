@@ -1,0 +1,21 @@
+# chronos-bench provider manifest schema v1 (strict, dependency-free YAML subset):
+#   schema_version: integer, currently 1
+#   provider: display name for this provider
+#   operator: organization or person responsible for the service
+#   asn: AS-number such as AS64500, or null when unknown
+#   country: uppercase ISO 3166-1 alpha-2 country code
+#   nts_supported: true or false (claim only verified NTS service)
+#   contact_url: HTTPS page for the operator or abuse/contact process
+#   servers: one or more entries with hostname (required) and region (optional)
+# Use a lowercase provider slug for the filename. This file is a template only;
+# example.invalid is reserved and is never probed or included in the CLI list.
+schema_version: 1
+provider: Example time provider
+operator: Example operator
+asn: null
+country: NL
+nts_supported: false
+contact_url: https://example.invalid/contact
+servers:
+  - hostname: time.example.invalid
+    region: europe

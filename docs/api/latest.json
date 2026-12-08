@@ -1,0 +1,13 @@
+{
+  "hosts_tested": 0,
+  "repeats": 3,
+  "responding_hosts": 0,
+  "generated_at_unix": 0,
+  "results": [],
+  "ranked_summary": [],
+  "generated_at": null,
+  "commit": null,
+  "workflow_run_id": null,
+  "repository": "avangardistic/chronos-bench",
+  "snapshot_sha": null
+}

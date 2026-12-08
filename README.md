@@ -26,8 +26,9 @@ Most "best NTP server" lists are written from someone else's perspective. Networ
 - **IPv4 + IPv6** via `getaddrinfo`, with per-address fallback.
 - **Hundreds of servers preloaded** — Google, Cloudflare, Apple, NIST, NTP Pool, regional pools, university and national-lab servers.
 - **CSV + JSON export** for spreadsheets and CI.
-- **Zero dependencies** — Python standard library only.
-- **Public HTTP API** via GitHub Actions + a tiny Cloudflare Worker (see [API](#api)).
+- **Browser Web GUI** with a sortable leaderboard, shareable filters, raw-probe drawer, inline charts, and CSV/JSON downloads. The GUI is a static GitHub Pages site; its measurements are from the GitHub runner, not a visitor's network.
+- **Zero dependencies** — Python standard library only for the CLI; the GUI is plain HTML, CSS, and JavaScript.
+- **Public snapshot API** via GitHub Actions and an optional Cloudflare Worker dispatch front door (see [API](#api)).
 
 ## Requirements
 
@@ -132,17 +133,19 @@ Two ways to use chronos-bench programmatically, both free on GitHub's free tier.
 
 The included workflow runs every 6 hours and publishes the latest leaderboard to:
 
-```
-https://avangardistic.github.io/chronos-bench/api/latest.json
-```
+- Snapshot: <https://avangardistic.github.io/chronos-bench/api/latest.json>
+- Browser GUI: <https://avangardistic.github.io/chronos-bench/>
+- Pinned snapshots: `https://avangardistic.github.io/chronos-bench/api/<full-commit-sha>.json`
 
-(Enable GitHub Pages → *Source: Deploy from a branch*, branch `gh-pages`, folder `/ (root)`.)
+The Action publishes `docs/` to the `gh-pages` branch. Enable GitHub Pages → *Deploy from a branch* → branch `gh-pages`, folder `/(root)`. Dispatch-triggered runs publish the new snapshot too.
 
-The schema is the same as `--json` output plus metadata (`generated_at`, `commit`, `workflow_run_id`).
+The JSON retains the CLI `--json` fields and adds Action metadata (`generated_at`, `commit`, `workflow_run_id`, `repository`, `snapshot_sha`). The browser GUI reads the snapshot only; it cannot send UDP/123. **These measurements reflect the GitHub runner's network, not a visitor's network.** The GUI requires no token, Worker, analytics, or cookies. Its optional dispatch form appears only when an operator configures `workerUrl` in [`docs/config.js`](docs/config.js).
+
+See [`docs/README.md`](docs/README.md) for the GUI data contract, no-JavaScript fallback, and Worker configuration details.
 
 ### 2. Live dispatch API via Cloudflare Worker
 
-Trigger the benchmark from anywhere over HTTP, rate-limited per IP, without handing out tokens.
+Trigger the benchmark from anywhere over HTTP through an optional rate-limited Worker, without handing out tokens. The Worker uses a short-lived digest as its rate-limit key; raw visitor IPs are not included in snapshots.
 
 ```bash
 # Health
@@ -180,10 +183,15 @@ Create the PAT at <https://github.com/settings/tokens?type=beta>:
 
 ```
 chronos-bench/
-├── .github/workflows/ntp-benchmark.yml   # CI + Pages + repository_dispatch
-├── chronos-bench.py                      # the whole tool, single file, no deps
-├── worker/                               # optional HTTP API (Cloudflare Worker)
-├── tests/test_chronos_bench.py           # unit tests, no network
+├── .github/workflows/                    # scheduled benchmark + PR tests
+├── chronos-bench.py                      # stdlib-only CLI
+├── docs/                                 # static GitHub Pages GUI + snapshot API
+├── servers.d/                            # reviewed provider-manifest intake
+├── tools/                                # offline Pages renderer + manifest validator
+├── worker/                               # optional rate-limited Cloudflare front door
+├── tests/                                # offline Python tests + committed JSON fixture
+├── CONTRIBUTING.md
+├── ROADMAP.md
 ├── README.md
 └── LICENSE
 ```
@@ -192,14 +200,15 @@ chronos-bench/
 
 ```bash
 python -m unittest discover -s tests -v
+node --test docs/tests/*.test.js
+python tools/validate_servers.py
 ```
 
-## Roadmap
+All of these checks run offline and need no third-party test packages. The browser itself needs no Node installation or build step.
 
-- [ ] Concurrent probing with `asyncio` (sub-second scan of the full list)
-- [ ] PTP / `systemd-timesyncd` backend support
-- [ ] Historical trend tracking (SQLite) so you can spot servers that *used to* be good
-- [ ] GeoIP enrichment to explain *why* a server is fast for you
+## Roadmap and contributing
+
+The public [roadmap](ROADMAP.md) records the project vision, current limitations, six testable milestones, explicit non-goals, and governance. Start with [`CONTRIBUTING.md`](CONTRIBUTING.md) to run the tests, add a provider manifest under `servers.d/`, propose milestones, and understand review expectations. Contributions are welcome; the review SLA is best effort, usually within a week.
 
 ## Caveats
 

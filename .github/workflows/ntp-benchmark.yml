@@ -128,6 +128,7 @@ jobs:
               ["git", "rev-parse", "--short", "HEAD"], text=True).strip()
           data["workflow_run_id"] = os.environ.get("GITHUB_RUN_ID", "")
           data["repository"] = os.environ.get("GITHUB_REPOSITORY", "")
+          data["snapshot_sha"] = os.environ.get("GITHUB_SHA", "")
           with open("results.json", "w", encoding="utf-8") as f:
               json.dump(data, f, indent=2, allow_nan=False)
           PY
@@ -139,26 +140,18 @@ jobs:
           path: results.*
           retention-days: 30
 
-      - name: Prepare Pages snapshot
-        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+      - name: Prepare Pages site
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || github.event_name == 'repository_dispatch'
         run: |
-          mkdir -p public/api
-          cp results.json public/api/latest.json
-          cp results.json "public/api/${GITHUB_SHA}.json"
-          cat > public/index.html <<HTML
-          <!doctype html>
-          <meta charset="utf-8">
-          <title>chronos-bench — latest snapshot</title>
-          <h1>chronos-bench</h1>
-          <p>Latest NTP leaderboard: <a href="api/latest.json">api/latest.json</a></p>
-          <p>This snapshot reflects the <em>GitHub runner's</em> network, not yours.
-          Run <code>python chronos-bench.py</code> locally for your own view.</p>
-          HTML
+          mkdir -p docs/api
+          cp results.json docs/api/latest.json
+          cp results.json "docs/api/${GITHUB_SHA}.json"
+          python tools/render_pages.py docs/api/latest.json docs/index.html
 
-      - name: Publish Pages snapshot
-        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+      - name: Publish Pages site
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || github.event_name == 'repository_dispatch'
         uses: peaceiris/actions-gh-pages@v4
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
-          publish_dir: ./public
+          publish_dir: ./docs
           keep_files: true

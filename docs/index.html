@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore public NTP server measurements from the GitHub Actions runner, with transparent per-probe results and downloadable data.">
+  <meta name="theme-color" content="#f4f7fa">
+  <link rel="canonical" href="https://avangardistic.github.io/chronos-bench/">
+  <title>chronos-bench — NTP leaderboard</title>
+  <link rel="stylesheet" href="styles.css">
+  <noscript><style>.js-only { display: none !important; }</style></noscript>
+  <script src="config.js"></script>
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to leaderboard</a>
+  <header class="site-header">
+    <div class="page-shell">
+      <p class="eyebrow">chronos-bench · public NTP snapshot</p>
+      <h1>Find the time source that works for your network.</h1>
+      <p class="lede">Compare reachability, latency, jitter, offset, and loss. Every ranked value can be traced back to its individual probes.</p>
+      <p id="snapshot-meta" class="snapshot-meta js-only">Loading snapshot metadata…</p>
+      <div class="runner-warning" role="note">
+        <span class="warning-mark" aria-hidden="true">!</span>
+        <p><strong>Runner-perspective measurements:</strong> these numbers reflect the GitHub Actions runner’s network, not yours. Browsers cannot send NTP probes over UDP/123, so use the snapshot to compare this runner’s view—not as a recommendation for your local network.</p>
+      </div>
+      <div id="stale-warning" class="stale-warning js-only" role="status" hidden>
+        <span aria-hidden="true">⌛</span>
+        <p><strong>This snapshot is more than 24 hours old.</strong> Treat it as historical until the next run is published.</p>
+      </div>
+      <div class="snapshot-links">
+        <a href="api/latest.json">View latest snapshot JSON</a>
+        <a id="pinned-snapshot-link" class="js-only" href="api/latest.json" hidden>View this pinned snapshot</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="page-shell">
+    <section class="controls-panel js-only" aria-labelledby="filters-heading">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Explore the snapshot</p>
+          <h2 id="filters-heading">Leaderboard filters</h2>
+        </div>
+        <button id="reset-filters" class="button button-secondary" type="button">Reset filters</button>
+      </div>
+      <div class="filter-grid">
+        <div class="filter-field search-field">
+          <label for="hostname-filter">Filter by hostname</label>
+          <input id="hostname-filter" name="hostname" type="search" autocomplete="off" placeholder="e.g. time.google.com">
+        </div>
+        <fieldset class="filter-field strata-field">
+          <legend>Stratum</legend>
+          <div class="checkbox-row">
+            <label><input type="checkbox" name="stratum" value="1" checked> 1</label>
+            <label><input type="checkbox" name="stratum" value="2" checked> 2</label>
+            <label><input type="checkbox" name="stratum" value="3" checked> 3</label>
+            <label><input type="checkbox" name="stratum" value="4+" checked> 4+</label>
+          </div>
+          <p class="field-help">Hosts without a timing sample stay visible.</p>
+        </fieldset>
+        <div class="filter-field checkbox-field">
+          <label for="zero-loss-filter"><input id="zero-loss-filter" type="checkbox"> Only servers with 0% loss</label>
+        </div>
+        <div class="filter-field rtt-field">
+          <label for="rtt-filter">Only servers with median RTT ≤ <output id="rtt-output" for="rtt-filter">no limit</output></label>
+          <input id="rtt-filter" type="range" min="0" max="100" step="1" value="100" aria-describedby="rtt-help">
+          <p id="rtt-help" class="field-help">Move left to set a limit. Unmeasured hosts remain visible.</p>
+        </div>
+      </div>
+      <p id="filter-share-hint" class="field-help">Filters are saved in this page’s URL so you can share the current view.</p>
+    </section>
+
+    <section class="leaderboard-section js-only" aria-labelledby="leaderboard-heading">
+      <div class="section-heading leaderboard-heading">
+        <div>
+          <p class="eyebrow">Per-run results</p>
+          <h2 id="leaderboard-heading">NTP server leaderboard</h2>
+        </div>
+        <div class="export-actions" aria-label="Export current view">
+          <button id="export-csv" class="button button-primary" type="button" disabled>Download CSV</button>
+          <button id="export-json" class="button button-secondary" type="button" disabled>Download JSON</button>
+        </div>
+      </div>
+      <p id="live-status" class="live-status" role="status" aria-live="polite">Loading the latest snapshot…</p>
+      <div class="table-wrap">
+        <table id="leaderboard-table" class="leaderboard-table">
+          <caption class="visually-hidden">NTP servers, ordered by composite score. Activate a server row to inspect every raw probe.</caption>
+          <thead>
+            <tr>
+              <th scope="col" aria-sort="none"><button type="button" class="sort-button" data-sort="rank">Rank</button></th>
+              <th scope="col" aria-sort="none"><button type="button" class="sort-button" data-sort="server">Server</button></th>
+              <th scope="col" aria-sort="none"><button type="button" class="sort-button" data-sort="signals">Signals</button></th>
+              <th scope="col" aria-sort="none"><button type="button" class="sort-button" data-sort="stratum">Stratum</button></th>
+              <th scope="col" aria-sort="none"><button type="button" class="sort-button" data-sort="medianRttMs">Median RTT</button></th>
+              <th scope="col" aria-sort="none"><button type="button" class="sort-button" data-sort="rttJitterMs">RTT jitter</button></th>
+              <th scope="col" aria-sort="none"><button type="button" class="sort-button" data-sort="medianOffsetMs">Median offset</button></th>
+              <th scope="col" aria-sort="none"><button type="button" class="sort-button" data-sort="offsetJitterMs">Offset jitter</button></th>
+              <th scope="col" aria-sort="none"><button type="button" class="sort-button" data-sort="lossPct">Loss</button></th>
+              <th scope="col" aria-sort="ascending"><button type="button" class="sort-button" data-sort="scoreMs" aria-label="Score, lowest first">Score</button></th>
+              <th scope="col" aria-sort="none"><button type="button" class="sort-button" data-sort="samples">Samples</button></th>
+            </tr>
+          </thead>
+          <tbody id="leaderboard-body">
+            <tr><td class="empty-cell" colspan="11">Loading snapshot data…</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">Lower score is better, but it is a heuristic—not a trust or security rating. KoD and unsynchronized replies count as received for reachability, as in the CLI.</p>
+    </section>
+
+    <section class="charts-section js-only" aria-labelledby="charts-heading">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Visual comparison</p>
+          <h2 id="charts-heading">Latency and stability</h2>
+        </div>
+      </div>
+      <div class="chart-grid">
+        <figure class="chart-card">
+          <figcaption>
+            <strong>Median RTT · top 20 by score</strong>
+            <span>Shorter bars mean lower round-trip time.</span>
+          </figcaption>
+          <svg id="rtt-chart" class="chart" viewBox="0 0 760 200" role="img" aria-label="Horizontal bar chart of median round-trip time for the top 20 visible servers by score"></svg>
+        </figure>
+        <figure class="chart-card">
+          <figcaption>
+            <strong>RTT vs. offset jitter</strong>
+            <span>Top-left means fast but noisy; lower-right means slower but steadier.</span>
+          </figcaption>
+          <svg id="scatter-chart" class="chart" viewBox="0 0 760 360" role="img" aria-label="Scatter plot comparing median round-trip time and offset jitter for visible servers"></svg>
+        </figure>
+      </div>
+    </section>
+
+    <section class="method-section js-only" aria-labelledby="method-heading">
+      <h2 id="method-heading">How to read this</h2>
+      <p>Median RTT and offset come from the CLI’s four-timestamp NTP calculation. Jitter is population standard deviation across successful samples. Loss is failed probes divided by requested probes; KoD and unsynchronized replies count as received, but do not contribute timing samples.</p>
+      <p>The composite score is <code>median RTT + 0.5 × RTT jitter + 0.5 × offset jitter + 10 × loss%</code>. A low score only describes this runner, this time, and this set of probes. Run <code>python chronos-bench.py</code> from your own network before choosing fleet time sources.</p>
+    </section>
+
+    <div id="drawer-mount" class="js-only"></div>
+  </main>
+
+  <noscript>
+    <section class="page-shell noscript-section" aria-labelledby="noscript-heading">
+      <h2 id="noscript-heading">Latest published snapshot (JavaScript disabled)</h2>
+      <p id="noscript-snapshot-meta">No published benchmark snapshot is available yet. The raw snapshot is available at <a href="api/latest.json">api/latest.json</a>.</p>
+      <p class="runner-warning-text"><strong>These numbers reflect the GitHub Actions runner’s network, not yours.</strong> Browsers cannot send NTP probes over UDP/123.</p>
+      <div class="table-wrap">
+        <!-- NOSCRIPT_TABLE_START -->
+        <table class="leaderboard-table noscript-table">
+          <caption>Latest ranked NTP servers. Detailed per-probe data is available in the linked JSON snapshot.</caption>
+          <thead><tr><th scope="col">Rank</th><th scope="col">Server</th><th scope="col">Stratum</th><th scope="col">Median RTT (ms)</th><th scope="col">RTT jitter (ms)</th><th scope="col">Median offset (ms)</th><th scope="col">Offset jitter (ms)</th><th scope="col">Loss (%)</th><th scope="col">Score</th><th scope="col">Samples</th></tr></thead>
+          <tbody><tr><td colspan="10">No snapshot has been published yet.</td></tr></tbody>
+        </table>
+        <!-- NOSCRIPT_TABLE_END -->
+      </div>
+    </section>
+  </noscript>
+
+  <footer class="site-footer">
+    <div class="page-shell footer-inner">
+      <p>Free, static, and privacy-friendly. No analytics, cookies, or visitor tokens.</p>
+      <nav aria-label="Project documentation">
+        <a href="https://github.com/avangardistic/chronos-bench">Source</a>
+        <a href="https://github.com/avangardistic/chronos-bench/blob/main/ROADMAP.md">Roadmap</a>
+      </nav>
+    </div>
+  </footer>
+
+
+</body>
+</html>
