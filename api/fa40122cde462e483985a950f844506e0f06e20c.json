@@ -2,157 +2,157 @@
   "hosts_tested": 50,
   "repeats": 3,
   "responding_hosts": 39,
-  "generated_at_unix": 1798153223.9906607,
+  "generated_at_unix": 1798179314.3892744,
   "results": [
     {
       "server": "0.amazon.pool.ntp.org",
       "sample": 1,
       "ok": true,
-      "rtt_ms": 5.222394000000463,
-      "offset_ms": 2.3326873779296875,
-      "stratum": 2,
+      "rtt_ms": 61.45598899999527,
+      "offset_ms": 1.0277032852172852,
+      "stratum": 1,
       "error_kind": null,
-      "detail": "NTP response; 172.234.44.141"
+      "detail": "NTP response; 23.93.251.216"
     },
     {
       "server": "0.amazon.pool.ntp.org",
       "sample": 2,
       "ok": true,
-      "rtt_ms": 5.316614000001607,
-      "offset_ms": 2.1604299545288086,
-      "stratum": 2,
+      "rtt_ms": 61.55262000001471,
+      "offset_ms": 1.008749008178711,
+      "stratum": 1,
       "error_kind": null,
-      "detail": "NTP response; 172.234.44.141"
+      "detail": "NTP response; 23.93.251.216"
     },
     {
       "server": "0.amazon.pool.ntp.org",
       "sample": 3,
       "ok": true,
-      "rtt_ms": 5.495060000001217,
-      "offset_ms": 2.145051956176758,
-      "stratum": 2,
+      "rtt_ms": 65.21058999999241,
+      "offset_ms": -0.8207559585571289,
+      "stratum": 1,
       "error_kind": null,
-      "detail": "NTP response; 172.234.44.141"
+      "detail": "NTP response; 23.93.251.216"
     },
     {
       "server": "1.amazon.pool.ntp.org",
       "sample": 1,
       "ok": true,
-      "rtt_ms": 71.6036339999988,
-      "offset_ms": -0.7597208023071289,
+      "rtt_ms": 10.980503000013186,
+      "offset_ms": -0.5767345428466797,
       "stratum": 2,
       "error_kind": null,
-      "detail": "NTP response; 198.178.138.198"
+      "detail": "NTP response; 162.244.81.139"
     },
     {
       "server": "1.amazon.pool.ntp.org",
       "sample": 2,
       "ok": true,
-      "rtt_ms": 71.11578199999968,
-      "offset_ms": -0.27382373809814453,
+      "rtt_ms": 11.244627999985823,
+      "offset_ms": -0.6836652755737305,
       "stratum": 2,
       "error_kind": null,
-      "detail": "NTP response; 198.178.138.198"
+      "detail": "NTP response; 162.244.81.139"
     },
     {
       "server": "1.amazon.pool.ntp.org",
       "sample": 3,
       "ok": true,
-      "rtt_ms": 67.08135899999945,
-      "offset_ms": 1.5017986297607422,
+      "rtt_ms": 10.957489999981362,
+      "offset_ms": -0.5565881729125977,
       "stratum": 2,
       "error_kind": null,
-      "detail": "NTP response; 198.178.138.198"
+      "detail": "NTP response; 162.244.81.139"
     },
     {
       "server": "2.amazon.pool.ntp.org",
       "sample": 1,
       "ok": true,
-      "rtt_ms": 10.897182000000782,
-      "offset_ms": 3.782510757446289,
+      "rtt_ms": 45.564138999992565,
+      "offset_ms": -5.2814483642578125,
       "stratum": 2,
       "error_kind": null,
-      "detail": "NTP response; 69.164.213.136"
+      "detail": "NTP response; 172.233.189.68"
     },
     {
       "server": "2.amazon.pool.ntp.org",
       "sample": 2,
       "ok": true,
-      "rtt_ms": 11.13005799999911,
-      "offset_ms": 3.822207450866699,
+      "rtt_ms": 45.314740000009124,
+      "offset_ms": -4.289865493774414,
       "stratum": 2,
       "error_kind": null,
-      "detail": "NTP response; 69.164.213.136"
+      "detail": "NTP response; 172.233.189.68"
     },
     {
       "server": "2.amazon.pool.ntp.org",
       "sample": 3,
       "ok": true,
-      "rtt_ms": 11.26619099999715,
-      "offset_ms": 3.9288997650146484,
+      "rtt_ms": 44.171689999984665,
+      "offset_ms": -4.531502723693848,
       "stratum": 2,
       "error_kind": null,
-      "detail": "NTP response; 69.164.213.136"
+      "detail": "NTP response; 172.233.189.68"
     },
     {
       "server": "3.amazon.pool.ntp.org",
       "sample": 1,
       "ok": true,
-      "rtt_ms": 63.796042999996416,
-      "offset_ms": -2.9697418212890625,
-      "stratum": 3,
+      "rtt_ms": 58.8474040000051,
+      "offset_ms": 1.4452934265136719,
+      "stratum": 2,
       "error_kind": null,
-      "detail": "NTP response; 159.223.204.192"
+      "detail": "NTP response; 155.248.202.205"
     },
     {
       "server": "3.amazon.pool.ntp.org",
       "sample": 2,
       "ok": true,
-      "rtt_ms": 59.53257799999534,
-      "offset_ms": -0.7655620574951172,
-      "stratum": 3,
+      "rtt_ms": 59.09088699999643,
+      "offset_ms": 1.3746023178100586,
+      "stratum": 2,
       "error_kind": null,
-      "detail": "NTP response; 159.223.204.192"
+      "detail": "NTP response; 155.248.202.205"
     },
     {
       "server": "3.amazon.pool.ntp.org",
       "sample": 3,
       "ok": true,
-      "rtt_ms": 63.3181490000041,
-      "offset_ms": -2.819538116455078,
-      "stratum": 3,
+      "rtt_ms": 58.89910099998019,
+      "offset_ms": 1.3023614883422852,
+      "stratum": 2,
       "error_kind": null,
-      "detail": "NTP response; 159.223.204.192"
+      "detail": "NTP response; 155.248.202.205"
     },
     {
       "server": "amazon.pool.ntp.org",
       "sample": 1,
       "ok": true,
-      "rtt_ms": 24.046998999999403,
-      "offset_ms": 0.5939006805419922,
-      "stratum": 2,
+      "rtt_ms": 17.057742999980974,
+      "offset_ms": 4.7692060470581055,
+      "stratum": 1,
       "error_kind": null,
-      "detail": "NTP response; 162.254.225.152"
+      "detail": "NTP response; 17.253.6.45"
     },
     {
       "server": "amazon.pool.ntp.org",
       "sample": 2,
       "ok": true,
-      "rtt_ms": 24.012388000002716,
-      "offset_ms": 0.7089376449584961,
-      "stratum": 2,
+      "rtt_ms": 16.893827999979294,
+      "offset_ms": 4.8274993896484375,
+      "stratum": 1,
       "error_kind": null,
-      "detail": "NTP response; 162.254.225.152"
+      "detail": "NTP response; 17.253.6.45"
     },
     {
       "server": "amazon.pool.ntp.org",
       "sample": 3,
       "ok": true,
-      "rtt_ms": 24.064375000001803,
-      "offset_ms": 0.5954504013061523,
-      "stratum": 2,
+      "rtt_ms": 16.930986000005532,
+      "offset_ms": 4.822731018066406,
+      "stratum": 1,
       "error_kind": null,
-      "detail": "NTP response; 162.254.225.152"
+      "detail": "NTP response; 17.253.6.45"
     },
     {
       "server": "clepsydra.dec.com",
@@ -248,8 +248,8 @@
       "server": "time-a-b.nist.gov",
       "sample": 1,
       "ok": true,
-      "rtt_ms": 46.90914399999713,
-      "offset_ms": -2.001643180847168,
+      "rtt_ms": 46.801995999999235,
+      "offset_ms": -0.38170814514160156,
       "stratum": 1,
       "error_kind": null,
       "detail": "NTP response; 132.163.96.1"
@@ -258,8 +258,8 @@
       "server": "time-a-b.nist.gov",
       "sample": 2,
       "ok": true,
-      "rtt_ms": 47.32613600000235,
-      "offset_ms": -1.7750263214111328,
+      "rtt_ms": 47.02187799998114,
+      "offset_ms": -0.1938343048095703,
       "stratum": 1,
       "error_kind": null,
       "detail": "NTP response; 132.163.96.1"
@@ -268,8 +268,8 @@
       "server": "time-a-b.nist.gov",
       "sample": 3,
       "ok": true,
-      "rtt_ms": 47.40563299999678,
-      "offset_ms": -1.8661022186279297,
+      "rtt_ms": 46.784983000009106,
+      "offset_ms": -0.17118453979492188,
       "stratum": 1,
       "error_kind": null,
       "detail": "NTP response; 132.163.96.1"
@@ -278,8 +278,8 @@
       "server": "time-a-g.nist.gov",
       "sample": 1,
       "ok": true,
-      "rtt_ms": 17.763344000002235,
-      "offset_ms": -1.3779401779174805,
+      "rtt_ms": 17.614627000000382,
+      "offset_ms": 0.1596212387084961,
       "stratum": 1,
       "error_kind": null,
       "detail": "NTP response; 129.6.15.28"
@@ -288,8 +288,8 @@
       "server": "time-a-g.nist.gov",
       "sample": 2,
       "ok": true,
-      "rtt_ms": 17.97896600000115,
-      "offset_ms": -1.239180564880371,
+      "rtt_ms": 17.892627999998467,
+      "offset_ms": 0.29599666595458984,
       "stratum": 1,
       "error_kind": null,
       "detail": "NTP response; 129.6.15.28"
@@ -298,8 +298,8 @@
       "server": "time-a-g.nist.gov",
       "sample": 3,
       "ok": true,
-      "rtt_ms": 20.54589200000123,
-      "offset_ms": -2.747774124145508,
+      "rtt_ms": 17.49555299997496,
+      "offset_ms": 0.14400482177734375,
       "stratum": 1,
       "error_kind": null,
       "detail": "NTP response; 129.6.15.28"
@@ -308,8 +308,8 @@
       "server": "time-a-wwv.nist.gov",
       "sample": 1,
       "ok": true,
-      "rtt_ms": 47.15321800000538,
-      "offset_ms": -2.1349191665649414,
+      "rtt_ms": 47.061642000016946,
+      "offset_ms": -0.41115283966064453,
       "stratum": 1,
       "error_kind": null,
       "detail": "NTP response; 132.163.97.1"
@@ -318,8 +318,8 @@
       "server": "time-a-wwv.nist.gov",
       "sample": 2,
       "ok": true,
-      "rtt_ms": 47.18273099999948,
-      "offset_ms": -2.1878480911254883,
+      "rtt_ms": 47.673868999993374,
+      "offset_ms": -0.6452798843383789,
       "stratum": 1,
       "error_kind": null,
       "detail": "NTP response; 132.163.97.1"
@@ -328,8 +328,8 @@
       "server": "time-a-wwv.nist.gov",
       "sample": 3,
       "ok": true,
-      "rtt_ms": 50.01608399999924,
-      "offset_ms": -3.539443016052246,
+      "rtt_ms": 46.96577299998239,
+      "offset_ms": -0.4438161849975586,
       "stratum": 1,
       "error_kind": null,
       "detail": "NTP response; 132.163.97.1"
@@ -338,8 +338,8 @@
       "server": "time-b-b.nist.gov",
       "sample": 1,
       "ok": true,
-      "rtt_ms": 47.030414000005294,
-      "offset_ms": -1.8525123596191406,
+      "rtt_ms": 47.21145299998852,
+      "offset_ms": -0.2111196517944336,
       "stratum": 1,
       "error_kind": null,
       "detail": "NTP response; 132.163.96.2"
@@ -348,8 +348,8 @@
       "server": "time-b-b.nist.gov",
       "sample": 2,
       "ok": true,
-      "rtt_ms": 47.33731700000021,
-      "offset_ms": -1.9108057022094727,
+      "rtt_ms": 46.879732000007834,
+      "offset_ms": -0.23698806762695312,
       "stratum": 1,
       "error_kind": null,
       "detail": "NTP response; 132.163.96.2"
@@ -358,8 +358,8 @@
       "server": "time-b-b.nist.gov",
       "sample": 3,
       "ok": true,
-      "rtt_ms": 47.30379600000134,
-      "offset_ms": -1.9756555557250977,
+      "rtt_ms": 46.965532999990955,
+      "offset_ms": -0.11229515075683594,
       "stratum": 1,
       "error_kind": null,
       "detail": "NTP response; 132.163.96.2"
@@ -368,8 +368,8 @@
       "server": "time-b-g.nist.gov",
       "sample": 1,
       "ok": true,
-      "rtt_ms": 17.423057000002018,
-      "offset_ms": -1.4197826385498047,
+      "rtt_ms": 17.634213999997428,
+      "offset_ms": 0.3827810287475586,
       "stratum": 1,
       "error_kind": null,
       "detail": "NTP response; 129.6.15.29"
@@ -378,8 +378,8 @@
       "server": "time-b-g.nist.gov",
       "sample": 2,
       "ok": true,
-      "rtt_ms": 17.5265109999998,
-      "offset_ms": -1.4178752899169922,
+      "rtt_ms": 17.572097999988046,
+      "offset_ms": 0.08499622344970703,
       "stratum": 1,
       "error_kind": null,
       "detail": "NTP response; 129.6.15.29"
@@ -388,8 +388,8 @@
       "server": "time-b-g.nist.gov",
       "sample": 3,
       "ok": true,
-      "rtt_ms": 17.53494900000163,
-      "offset_ms": -1.4535188674926758,
+      "rtt_ms": 17.731991999994534,
+      "offset_ms": 0.1081228256225586,
       "stratum": 1,
       "error_kind": null,
       "detail": "NTP response; 129.6.15.29"
@@ -398,8 +398,8 @@
       "server": "time-b-wwv.nist.gov",
       "sample": 1,
       "ok": true,
-      "rtt_ms": 47.5000540000039,
-      "offset_ms": -1.8510818481445312,
+      "rtt_ms": 47.14494000000968,
+      "offset_ms": -0.47326087951660156,
       "stratum": 1,
       "error_kind": null,
       "detail": "NTP response; 132.163.97.2"
@@ -408,418 +408,418 @@
       "server": "time-b-wwv.nist.gov",
       "sample": 2,
       "ok": true,
-      "rtt_ms": 47.37209299999989,
-      "offset_ms": -1.8883943557739258,
-      "stratum": 1,
-      "error_kind": null,
-      "detail": "NTP response; 132.163.97.2"
-    },
-    {
-      "server": "time-b-wwv.nist.gov",
-      "sample": 3,
-      "ok": true,
-      "rtt_ms": 50.95192900000001,
-      "offset_ms": -0.013828277587890625,
-      "stratum": 1,
-      "error_kind": null,
-      "detail": "NTP response; 132.163.97.2"
-    },
-    {
-      "server": "time-c-b.nist.gov",
-      "sample": 1,
-      "ok": true,
-      "rtt_ms": 48.77042700000089,
-      "offset_ms": -1.0178089141845703,
-      "stratum": 1,
-      "error_kind": null,
-      "detail": "NTP response; 132.163.96.3"
-    },
-    {
-      "server": "time-c-b.nist.gov",
-      "sample": 2,
-      "ok": true,
-      "rtt_ms": 48.814313000001164,
-      "offset_ms": -0.9419918060302734,
-      "stratum": 1,
-      "error_kind": null,
-      "detail": "NTP response; 132.163.96.3"
-    },
-    {
-      "server": "time-c-b.nist.gov",
-      "sample": 3,
-      "ok": true,
-      "rtt_ms": 46.8531100000007,
-      "offset_ms": -2.040863037109375,
-      "stratum": 1,
-      "error_kind": null,
-      "detail": "NTP response; 132.163.96.3"
-    },
-    {
-      "server": "time-c-g.nist.gov",
-      "sample": 1,
-      "ok": true,
-      "rtt_ms": 17.716325000002087,
-      "offset_ms": -1.279592514038086,
-      "stratum": 1,
-      "error_kind": null,
-      "detail": "NTP response; 129.6.15.30"
-    },
-    {
-      "server": "time-c-g.nist.gov",
-      "sample": 2,
-      "ok": true,
-      "rtt_ms": 17.74077099999971,
-      "offset_ms": -1.5943050384521484,
-      "stratum": 1,
-      "error_kind": null,
-      "detail": "NTP response; 129.6.15.30"
-    },
-    {
-      "server": "time-c-g.nist.gov",
-      "sample": 3,
-      "ok": true,
-      "rtt_ms": 17.55194000000415,
-      "offset_ms": -1.4672279357910156,
-      "stratum": 1,
-      "error_kind": null,
-      "detail": "NTP response; 129.6.15.30"
-    },
-    {
-      "server": "time-c-wwv.nist.gov",
-      "sample": 1,
-      "ok": true,
-      "rtt_ms": 47.22737799999521,
-      "offset_ms": -1.9338130950927734,
-      "stratum": 1,
-      "error_kind": null,
-      "detail": "NTP response; 132.163.97.3"
-    },
-    {
-      "server": "time-c-wwv.nist.gov",
-      "sample": 2,
-      "ok": true,
-      "rtt_ms": 47.29532900000066,
-      "offset_ms": -1.9060373306274414,
-      "stratum": 1,
-      "error_kind": null,
-      "detail": "NTP response; 132.163.97.3"
-    },
-    {
-      "server": "time-c-wwv.nist.gov",
-      "sample": 3,
-      "ok": true,
-      "rtt_ms": 47.104894999996816,
-      "offset_ms": -1.8839836120605469,
-      "stratum": 1,
-      "error_kind": null,
-      "detail": "NTP response; 132.163.97.3"
-    },
-    {
-      "server": "time-d-b.nist.gov",
-      "sample": 1,
-      "ok": true,
-      "rtt_ms": 46.94828699999931,
-      "offset_ms": -1.9344091415405273,
-      "stratum": 1,
-      "error_kind": null,
-      "detail": "NTP response; 132.163.96.4"
-    },
-    {
-      "server": "time-d-b.nist.gov",
-      "sample": 2,
-      "ok": true,
-      "rtt_ms": 47.719991999997546,
-      "offset_ms": -1.3456344604492188,
-      "stratum": 1,
-      "error_kind": null,
-      "detail": "NTP response; 132.163.96.4"
-    },
-    {
-      "server": "time-d-b.nist.gov",
-      "sample": 3,
-      "ok": true,
-      "rtt_ms": 46.810575999998605,
-      "offset_ms": -1.8115043640136719,
-      "stratum": 1,
-      "error_kind": null,
-      "detail": "NTP response; 132.163.96.4"
-    },
-    {
-      "server": "time-d-g.nist.gov",
-      "sample": 1,
-      "ok": true,
-      "rtt_ms": 17.685007000004305,
-      "offset_ms": -1.430511474609375,
-      "stratum": 1,
-      "error_kind": null,
-      "detail": "NTP response; 129.6.15.27"
-    },
-    {
-      "server": "time-d-g.nist.gov",
-      "sample": 2,
-      "ok": true,
-      "rtt_ms": 22.234717999999987,
-      "offset_ms": -3.6388635635375977,
-      "stratum": 1,
-      "error_kind": null,
-      "detail": "NTP response; 129.6.15.27"
-    },
-    {
-      "server": "time-d-g.nist.gov",
-      "sample": 3,
-      "ok": true,
-      "rtt_ms": 17.5959050000003,
-      "offset_ms": -1.376032829284668,
-      "stratum": 1,
-      "error_kind": null,
-      "detail": "NTP response; 129.6.15.27"
-    },
-    {
-      "server": "time-d-wwv.nist.gov",
-      "sample": 1,
-      "ok": true,
-      "rtt_ms": 47.18809900000309,
-      "offset_ms": -2.0667314529418945,
-      "stratum": 1,
-      "error_kind": null,
-      "detail": "NTP response; 132.163.97.4"
-    },
-    {
-      "server": "time-d-wwv.nist.gov",
-      "sample": 2,
-      "ok": true,
-      "rtt_ms": 47.49348500000394,
-      "offset_ms": -1.9876956939697266,
-      "stratum": 1,
-      "error_kind": null,
-      "detail": "NTP response; 132.163.97.4"
-    },
-    {
-      "server": "time-d-wwv.nist.gov",
-      "sample": 3,
-      "ok": true,
-      "rtt_ms": 49.11518200000131,
-      "offset_ms": -1.102447509765625,
-      "stratum": 1,
-      "error_kind": null,
-      "detail": "NTP response; 132.163.97.4"
-    },
-    {
-      "server": "time-e-b.nist.gov",
-      "sample": 1,
-      "ok": true,
-      "rtt_ms": 47.13861600000513,
-      "offset_ms": -1.7888545989990234,
-      "stratum": 1,
-      "error_kind": null,
-      "detail": "NTP response; 132.163.96.6"
-    },
-    {
-      "server": "time-e-b.nist.gov",
-      "sample": 2,
-      "ok": true,
-      "rtt_ms": 47.327987999999266,
-      "offset_ms": -1.6922950744628906,
-      "stratum": 1,
-      "error_kind": null,
-      "detail": "NTP response; 132.163.96.6"
-    },
-    {
-      "server": "time-e-b.nist.gov",
-      "sample": 3,
-      "ok": true,
-      "rtt_ms": 47.183443000001546,
-      "offset_ms": -1.8398761749267578,
-      "stratum": 1,
-      "error_kind": null,
-      "detail": "NTP response; 132.163.96.6"
-    },
-    {
-      "server": "time-e-g.nist.gov",
-      "sample": 1,
-      "ok": true,
-      "rtt_ms": 18.248879000005047,
-      "offset_ms": -1.2546777725219727,
-      "stratum": 1,
-      "error_kind": null,
-      "detail": "NTP response; 129.6.15.26"
-    },
-    {
-      "server": "time-e-g.nist.gov",
-      "sample": 2,
-      "ok": true,
-      "rtt_ms": 18.32618299999922,
-      "offset_ms": -1.2521743774414062,
-      "stratum": 1,
-      "error_kind": null,
-      "detail": "NTP response; 129.6.15.26"
-    },
-    {
-      "server": "time-e-g.nist.gov",
-      "sample": 3,
-      "ok": true,
-      "rtt_ms": 18.060260999995137,
-      "offset_ms": -1.4879703521728516,
-      "stratum": 1,
-      "error_kind": null,
-      "detail": "NTP response; 129.6.15.26"
-    },
-    {
-      "server": "time-ios.apple.com",
-      "sample": 1,
-      "ok": true,
-      "rtt_ms": 4.9494469999942226,
-      "offset_ms": -0.31626224517822266,
-      "stratum": 1,
-      "error_kind": null,
-      "detail": "NTP response; 17.253.20.45"
-    },
-    {
-      "server": "time-ios.apple.com",
-      "sample": 2,
-      "ok": true,
-      "rtt_ms": 5.033752000002778,
-      "offset_ms": -0.4011392593383789,
-      "stratum": 1,
-      "error_kind": null,
-      "detail": "NTP response; 17.253.20.45"
-    },
-    {
-      "server": "time-ios.apple.com",
-      "sample": 3,
-      "ok": true,
-      "rtt_ms": 6.469431999995834,
-      "offset_ms": -1.151442527770996,
-      "stratum": 1,
-      "error_kind": null,
-      "detail": "NTP response; 17.253.20.45"
-    },
-    {
-      "server": "time-macos.apple.com",
-      "sample": 1,
-      "ok": true,
-      "rtt_ms": 4.972662000000128,
-      "offset_ms": -0.3916025161743164,
-      "stratum": 1,
-      "error_kind": null,
-      "detail": "NTP response; 17.253.20.45"
-    },
-    {
-      "server": "time-macos.apple.com",
-      "sample": 2,
-      "ok": true,
-      "rtt_ms": 5.044759000000454,
-      "offset_ms": -0.27954578399658203,
-      "stratum": 1,
-      "error_kind": null,
-      "detail": "NTP response; 17.253.20.45"
-    },
-    {
-      "server": "time-macos.apple.com",
-      "sample": 3,
-      "ok": true,
-      "rtt_ms": 11.481091999996806,
-      "offset_ms": -0.38444995880126953,
-      "stratum": 1,
-      "error_kind": null,
-      "detail": "NTP response; 17.253.2.43"
-    },
-    {
-      "server": "time.android.com",
-      "sample": 1,
-      "ok": true,
-      "rtt_ms": 10.063969999997369,
-      "offset_ms": -2.2693872451782227,
-      "stratum": 1,
-      "error_kind": null,
-      "detail": "NTP response; 216.239.35.8"
-    },
-    {
-      "server": "time.android.com",
-      "sample": 2,
-      "ok": true,
-      "rtt_ms": 6.267952000001742,
-      "offset_ms": -0.41794776916503906,
-      "stratum": 1,
-      "error_kind": null,
-      "detail": "NTP response; 216.239.35.8"
-    },
-    {
-      "server": "time.android.com",
-      "sample": 3,
-      "ok": true,
-      "rtt_ms": 6.2360040000015715,
-      "offset_ms": -0.36025047302246094,
-      "stratum": 1,
-      "error_kind": null,
-      "detail": "NTP response; 216.239.35.8"
-    },
-    {
-      "server": "time.apple.com",
-      "sample": 1,
-      "ok": true,
-      "rtt_ms": 11.491016000000798,
-      "offset_ms": -0.3000497817993164,
-      "stratum": 1,
-      "error_kind": null,
-      "detail": "NTP response; 17.253.2.43"
-    },
-    {
-      "server": "time.apple.com",
-      "sample": 2,
-      "ok": true,
-      "rtt_ms": 11.463505999998347,
+      "rtt_ms": 47.15942600000744,
       "offset_ms": -0.46002864837646484,
       "stratum": 1,
       "error_kind": null,
-      "detail": "NTP response; 17.253.2.43"
+      "detail": "NTP response; 132.163.97.2"
+    },
+    {
+      "server": "time-b-wwv.nist.gov",
+      "sample": 3,
+      "ok": true,
+      "rtt_ms": 46.995198000018945,
+      "offset_ms": -0.34689903259277344,
+      "stratum": 1,
+      "error_kind": null,
+      "detail": "NTP response; 132.163.97.2"
+    },
+    {
+      "server": "time-c-b.nist.gov",
+      "sample": 1,
+      "ok": true,
+      "rtt_ms": 46.73029200000656,
+      "offset_ms": -0.2785921096801758,
+      "stratum": 1,
+      "error_kind": null,
+      "detail": "NTP response; 132.163.96.3"
+    },
+    {
+      "server": "time-c-b.nist.gov",
+      "sample": 2,
+      "ok": true,
+      "rtt_ms": 46.9723950000116,
+      "offset_ms": -0.24831295013427734,
+      "stratum": 1,
+      "error_kind": null,
+      "detail": "NTP response; 132.163.96.3"
+    },
+    {
+      "server": "time-c-b.nist.gov",
+      "sample": 3,
+      "ok": true,
+      "rtt_ms": 47.14627100000257,
+      "offset_ms": -0.16546249389648438,
+      "stratum": 1,
+      "error_kind": null,
+      "detail": "NTP response; 132.163.96.3"
+    },
+    {
+      "server": "time-c-g.nist.gov",
+      "sample": 1,
+      "ok": true,
+      "rtt_ms": 17.520642999983238,
+      "offset_ms": 0.17940998077392578,
+      "stratum": 1,
+      "error_kind": null,
+      "detail": "NTP response; 129.6.15.30"
+    },
+    {
+      "server": "time-c-g.nist.gov",
+      "sample": 2,
+      "ok": true,
+      "rtt_ms": 17.48656700002016,
+      "offset_ms": 0.2002716064453125,
+      "stratum": 1,
+      "error_kind": null,
+      "detail": "NTP response; 129.6.15.30"
+    },
+    {
+      "server": "time-c-g.nist.gov",
+      "sample": 3,
+      "ok": true,
+      "rtt_ms": 18.10214699997914,
+      "offset_ms": 0.2770423889160156,
+      "stratum": 1,
+      "error_kind": null,
+      "detail": "NTP response; 129.6.15.30"
+    },
+    {
+      "server": "time-c-wwv.nist.gov",
+      "sample": 1,
+      "ok": true,
+      "rtt_ms": 47.95714900001258,
+      "offset_ms": -0.630497932434082,
+      "stratum": 1,
+      "error_kind": null,
+      "detail": "NTP response; 132.163.97.3"
+    },
+    {
+      "server": "time-c-wwv.nist.gov",
+      "sample": 2,
+      "ok": true,
+      "rtt_ms": 47.131422999996175,
+      "offset_ms": -0.28324127197265625,
+      "stratum": 1,
+      "error_kind": null,
+      "detail": "NTP response; 132.163.97.3"
+    },
+    {
+      "server": "time-c-wwv.nist.gov",
+      "sample": 3,
+      "ok": true,
+      "rtt_ms": 46.995589999994536,
+      "offset_ms": -0.39696693420410156,
+      "stratum": 1,
+      "error_kind": null,
+      "detail": "NTP response; 132.163.97.3"
+    },
+    {
+      "server": "time-d-b.nist.gov",
+      "sample": 1,
+      "ok": true,
+      "rtt_ms": 46.74255499998026,
+      "offset_ms": -0.3387928009033203,
+      "stratum": 1,
+      "error_kind": null,
+      "detail": "NTP response; 132.163.96.4"
+    },
+    {
+      "server": "time-d-b.nist.gov",
+      "sample": 2,
+      "ok": true,
+      "rtt_ms": 46.758645000011256,
+      "offset_ms": -0.22220611572265625,
+      "stratum": 1,
+      "error_kind": null,
+      "detail": "NTP response; 132.163.96.4"
+    },
+    {
+      "server": "time-d-b.nist.gov",
+      "sample": 3,
+      "ok": true,
+      "rtt_ms": 46.964760999998134,
+      "offset_ms": -0.24008750915527344,
+      "stratum": 1,
+      "error_kind": null,
+      "detail": "NTP response; 132.163.96.4"
+    },
+    {
+      "server": "time-d-g.nist.gov",
+      "sample": 1,
+      "ok": true,
+      "rtt_ms": 17.479511000004777,
+      "offset_ms": 0.0820159912109375,
+      "stratum": 1,
+      "error_kind": null,
+      "detail": "NTP response; 129.6.15.27"
+    },
+    {
+      "server": "time-d-g.nist.gov",
+      "sample": 2,
+      "ok": true,
+      "rtt_ms": 17.549626000004537,
+      "offset_ms": 0.10895729064941406,
+      "stratum": 1,
+      "error_kind": null,
+      "detail": "NTP response; 129.6.15.27"
+    },
+    {
+      "server": "time-d-g.nist.gov",
+      "sample": 3,
+      "ok": true,
+      "rtt_ms": 17.826033000005737,
+      "offset_ms": 0.2276897430419922,
+      "stratum": 1,
+      "error_kind": null,
+      "detail": "NTP response; 129.6.15.27"
+    },
+    {
+      "server": "time-d-wwv.nist.gov",
+      "sample": 1,
+      "ok": true,
+      "rtt_ms": 47.10689699999193,
+      "offset_ms": -0.5267858505249023,
+      "stratum": 1,
+      "error_kind": null,
+      "detail": "NTP response; 132.163.97.4"
+    },
+    {
+      "server": "time-d-wwv.nist.gov",
+      "sample": 2,
+      "ok": true,
+      "rtt_ms": 47.331447999994225,
+      "offset_ms": -0.38933753967285156,
+      "stratum": 1,
+      "error_kind": null,
+      "detail": "NTP response; 132.163.97.4"
+    },
+    {
+      "server": "time-d-wwv.nist.gov",
+      "sample": 3,
+      "ok": true,
+      "rtt_ms": 47.99200499999756,
+      "offset_ms": -0.7323026657104492,
+      "stratum": 1,
+      "error_kind": null,
+      "detail": "NTP response; 132.163.97.4"
+    },
+    {
+      "server": "time-e-b.nist.gov",
+      "sample": 1,
+      "ok": true,
+      "rtt_ms": 46.90758399999595,
+      "offset_ms": -0.39899349212646484,
+      "stratum": 1,
+      "error_kind": null,
+      "detail": "NTP response; 132.163.96.6"
+    },
+    {
+      "server": "time-e-b.nist.gov",
+      "sample": 2,
+      "ok": true,
+      "rtt_ms": 47.06779300002495,
+      "offset_ms": -0.38635730743408203,
+      "stratum": 1,
+      "error_kind": null,
+      "detail": "NTP response; 132.163.96.6"
+    },
+    {
+      "server": "time-e-b.nist.gov",
+      "sample": 3,
+      "ok": true,
+      "rtt_ms": 49.15282899997919,
+      "offset_ms": -1.5544891357421875,
+      "stratum": 1,
+      "error_kind": null,
+      "detail": "NTP response; 132.163.96.6"
+    },
+    {
+      "server": "time-e-g.nist.gov",
+      "sample": 1,
+      "ok": true,
+      "rtt_ms": 17.59717999999566,
+      "offset_ms": 0.23436546325683594,
+      "stratum": 1,
+      "error_kind": null,
+      "detail": "NTP response; 129.6.15.26"
+    },
+    {
+      "server": "time-e-g.nist.gov",
+      "sample": 2,
+      "ok": true,
+      "rtt_ms": 17.64068599999291,
+      "offset_ms": 0.18787384033203125,
+      "stratum": 1,
+      "error_kind": null,
+      "detail": "NTP response; 129.6.15.26"
+    },
+    {
+      "server": "time-e-g.nist.gov",
+      "sample": 3,
+      "ok": true,
+      "rtt_ms": 17.63297100001182,
+      "offset_ms": 0.32138824462890625,
+      "stratum": 1,
+      "error_kind": null,
+      "detail": "NTP response; 129.6.15.26"
+    },
+    {
+      "server": "time-ios.apple.com",
+      "sample": 1,
+      "ok": true,
+      "rtt_ms": 5.086065000000417,
+      "offset_ms": 1.2439489364624023,
+      "stratum": 1,
+      "error_kind": null,
+      "detail": "NTP response; 17.253.20.45"
+    },
+    {
+      "server": "time-ios.apple.com",
+      "sample": 2,
+      "ok": true,
+      "rtt_ms": 5.018027000005532,
+      "offset_ms": 1.3326406478881836,
+      "stratum": 1,
+      "error_kind": null,
+      "detail": "NTP response; 17.253.20.45"
+    },
+    {
+      "server": "time-ios.apple.com",
+      "sample": 3,
+      "ok": true,
+      "rtt_ms": 4.886480999999776,
+      "offset_ms": 1.3049840927124023,
+      "stratum": 1,
+      "error_kind": null,
+      "detail": "NTP response; 17.253.20.45"
+    },
+    {
+      "server": "time-macos.apple.com",
+      "sample": 1,
+      "ok": true,
+      "rtt_ms": 10.982637000012119,
+      "offset_ms": 1.3490915298461914,
+      "stratum": 1,
+      "error_kind": null,
+      "detail": "NTP response; 17.253.2.45"
+    },
+    {
+      "server": "time-macos.apple.com",
+      "sample": 2,
+      "ok": true,
+      "rtt_ms": 11.18080000000532,
+      "offset_ms": 1.2507438659667969,
+      "stratum": 1,
+      "error_kind": null,
+      "detail": "NTP response; 17.253.2.45"
+    },
+    {
+      "server": "time-macos.apple.com",
+      "sample": 3,
+      "ok": true,
+      "rtt_ms": 11.534170000004451,
+      "offset_ms": 1.2278556823730469,
+      "stratum": 1,
+      "error_kind": null,
+      "detail": "NTP response; 17.253.2.45"
+    },
+    {
+      "server": "time.android.com",
+      "sample": 1,
+      "ok": true,
+      "rtt_ms": 5.7863860000111345,
+      "offset_ms": 1.4433860778808594,
+      "stratum": 1,
+      "error_kind": null,
+      "detail": "NTP response; 216.239.35.0"
+    },
+    {
+      "server": "time.android.com",
+      "sample": 2,
+      "ok": true,
+      "rtt_ms": 5.691479000006439,
+      "offset_ms": 1.322031021118164,
+      "stratum": 1,
+      "error_kind": null,
+      "detail": "NTP response; 216.239.35.0"
+    },
+    {
+      "server": "time.android.com",
+      "sample": 3,
+      "ok": true,
+      "rtt_ms": 5.774483999999802,
+      "offset_ms": 1.2862682342529297,
+      "stratum": 1,
+      "error_kind": null,
+      "detail": "NTP response; 216.239.35.0"
+    },
+    {
+      "server": "time.apple.com",
+      "sample": 1,
+      "ok": true,
+      "rtt_ms": 10.952070000001868,
+      "offset_ms": 1.2824535369873047,
+      "stratum": 1,
+      "error_kind": null,
+      "detail": "NTP response; 17.253.2.45"
+    },
+    {
+      "server": "time.apple.com",
+      "sample": 2,
+      "ok": true,
+      "rtt_ms": 11.093133999992233,
+      "offset_ms": 1.2018680572509766,
+      "stratum": 1,
+      "error_kind": null,
+      "detail": "NTP response; 17.253.2.45"
     },
     {
       "server": "time.apple.com",
       "sample": 3,
       "ok": true,
-      "rtt_ms": 11.254232999995395,
-      "offset_ms": -0.4227161407470703,
+      "rtt_ms": 11.169407000011233,
+      "offset_ms": 1.2001991271972656,
       "stratum": 1,
       "error_kind": null,
-      "detail": "NTP response; 17.253.2.43"
+      "detail": "NTP response; 17.253.2.45"
     },
     {
       "server": "time.aws.com",
       "sample": 1,
       "ok": true,
-      "rtt_ms": 6.0336929999991185,
-      "offset_ms": -0.16605854034423828,
+      "rtt_ms": 6.278490999989117,
+      "offset_ms": 1.4088153839111328,
       "stratum": 4,
       "error_kind": null,
-      "detail": "NTP response; 44.201.148.133"
+      "detail": "NTP response; 52.207.222.50"
     },
     {
       "server": "time.aws.com",
       "sample": 2,
       "ok": true,
-      "rtt_ms": 5.6926350000026105,
-      "offset_ms": -0.14269351959228516,
+      "rtt_ms": 5.757462000019586,
+      "offset_ms": 1.6123056411743164,
       "stratum": 4,
       "error_kind": null,
-      "detail": "NTP response; 44.201.148.133"
+      "detail": "NTP response; 52.207.222.50"
     },
     {
       "server": "time.aws.com",
       "sample": 3,
       "ok": true,
-      "rtt_ms": 5.653781999995999,
-      "offset_ms": -0.3154277801513672,
+      "rtt_ms": 5.838033000003406,
+      "offset_ms": 1.6422271728515625,
       "stratum": 4,
       "error_kind": null,
-      "detail": "NTP response; 18.212.241.110"
+      "detail": "NTP response; 52.207.222.50"
     },
     {
       "server": "time.cloudflare.com",
       "sample": 1,
       "ok": true,
-      "rtt_ms": 5.6732259999989765,
-      "offset_ms": -0.43380260467529297,
+      "rtt_ms": 5.830503999987968,
+      "offset_ms": 1.6580820083618164,
       "stratum": 3,
       "error_kind": null,
       "detail": "NTP response; 162.159.200.123"
@@ -828,88 +828,88 @@
       "server": "time.cloudflare.com",
       "sample": 2,
       "ok": true,
-      "rtt_ms": 6.436962999998741,
-      "offset_ms": 0.3794431686401367,
+      "rtt_ms": 5.4618880000134595,
+      "offset_ms": 1.355290412902832,
       "stratum": 3,
       "error_kind": null,
-      "detail": "NTP response; 162.159.200.1"
+      "detail": "NTP response; 162.159.200.123"
     },
     {
       "server": "time.cloudflare.com",
       "sample": 3,
       "ok": true,
-      "rtt_ms": 5.563862000002473,
-      "offset_ms": -0.33485889434814453,
+      "rtt_ms": 5.602942999985316,
+      "offset_ms": 1.3663768768310547,
       "stratum": 3,
       "error_kind": null,
-      "detail": "NTP response; 162.159.200.1"
+      "detail": "NTP response; 162.159.200.123"
     },
     {
       "server": "time.euro.apple.com",
       "sample": 1,
       "ok": true,
-      "rtt_ms": 11.142196000001547,
-      "offset_ms": -0.4246234893798828,
+      "rtt_ms": 11.001982999999882,
+      "offset_ms": 1.2400150299072266,
       "stratum": 1,
       "error_kind": null,
-      "detail": "NTP response; 17.253.2.37"
+      "detail": "NTP response; 17.253.2.35"
     },
     {
       "server": "time.euro.apple.com",
       "sample": 2,
       "ok": true,
-      "rtt_ms": 11.190688000006332,
-      "offset_ms": -0.4297494888305664,
+      "rtt_ms": 11.227816999991092,
+      "offset_ms": 1.1245012283325195,
       "stratum": 1,
       "error_kind": null,
-      "detail": "NTP response; 17.253.2.37"
+      "detail": "NTP response; 17.253.2.35"
     },
     {
       "server": "time.euro.apple.com",
       "sample": 3,
       "ok": true,
-      "rtt_ms": 11.0687120000037,
-      "offset_ms": -0.46324729919433594,
+      "rtt_ms": 11.016177000016114,
+      "offset_ms": 1.2038946151733398,
       "stratum": 1,
       "error_kind": null,
-      "detail": "NTP response; 17.253.2.37"
+      "detail": "NTP response; 17.253.2.35"
     },
     {
       "server": "time.facebook.com",
       "sample": 1,
       "ok": true,
-      "rtt_ms": 11.556704000000195,
-      "offset_ms": -0.5054473876953125,
+      "rtt_ms": 103.22906800001874,
+      "offset_ms": -13.101577758789062,
       "stratum": 1,
       "error_kind": null,
-      "detail": "NTP response; 129.134.28.123"
+      "detail": "NTP response; 129.134.29.123"
     },
     {
       "server": "time.facebook.com",
       "sample": 2,
       "ok": true,
-      "rtt_ms": 11.632086999995295,
-      "offset_ms": -0.5327463150024414,
+      "rtt_ms": 91.16076699999098,
+      "offset_ms": -6.930828094482422,
       "stratum": 1,
       "error_kind": null,
-      "detail": "NTP response; 129.134.28.123"
+      "detail": "NTP response; 129.134.29.123"
     },
     {
       "server": "time.facebook.com",
       "sample": 3,
       "ok": true,
-      "rtt_ms": 11.490955999995833,
-      "offset_ms": -0.5561113357543945,
+      "rtt_ms": 93.27961500000015,
+      "offset_ms": -8.220791816711426,
       "stratum": 1,
       "error_kind": null,
-      "detail": "NTP response; 129.134.28.123"
+      "detail": "NTP response; 129.134.29.123"
     },
     {
       "server": "time.google.com",
       "sample": 1,
       "ok": true,
-      "rtt_ms": 6.072089999996422,
-      "offset_ms": -0.3616809844970703,
+      "rtt_ms": 6.491877000001978,
+      "offset_ms": 1.3085603713989258,
       "stratum": 1,
       "error_kind": null,
       "detail": "NTP response; 216.239.35.8"
@@ -918,8 +918,8 @@
       "server": "time.google.com",
       "sample": 2,
       "ok": true,
-      "rtt_ms": 6.840005000000815,
-      "offset_ms": -0.40853023529052734,
+      "rtt_ms": 6.076210999992782,
+      "offset_ms": 1.3083219528198242,
       "stratum": 1,
       "error_kind": null,
       "detail": "NTP response; 216.239.35.8"
@@ -928,8 +928,8 @@
       "server": "time.google.com",
       "sample": 3,
       "ok": true,
-      "rtt_ms": 6.271566999998868,
-      "offset_ms": -0.3610849380493164,
+      "rtt_ms": 6.6934150000008685,
+      "offset_ms": 1.0378360748291016,
       "stratum": 1,
       "error_kind": null,
       "detail": "NTP response; 216.239.35.8"
@@ -938,38 +938,38 @@
       "server": "time.nist.gov",
       "sample": 1,
       "ok": true,
-      "rtt_ms": 47.16626599999785,
-      "offset_ms": -2.0210742950439453,
+      "rtt_ms": 47.19806800000015,
+      "offset_ms": -0.33795833587646484,
       "stratum": 1,
       "error_kind": null,
-      "detail": "NTP response; 132.163.97.4"
+      "detail": "NTP response; 132.163.96.1"
     },
     {
       "server": "time.nist.gov",
       "sample": 2,
       "ok": true,
-      "rtt_ms": 47.23281700000115,
-      "offset_ms": -2.0755529403686523,
+      "rtt_ms": 47.236730999998144,
+      "offset_ms": -0.2561807632446289,
       "stratum": 1,
       "error_kind": null,
-      "detail": "NTP response; 132.163.97.4"
+      "detail": "NTP response; 132.163.96.1"
     },
     {
       "server": "time.nist.gov",
       "sample": 3,
       "ok": true,
-      "rtt_ms": 47.120189000004586,
-      "offset_ms": -2.0623207092285156,
+      "rtt_ms": 47.344491999979255,
+      "offset_ms": -0.18966197967529297,
       "stratum": 1,
       "error_kind": null,
-      "detail": "NTP response; 132.163.97.4"
+      "detail": "NTP response; 132.163.96.1"
     },
     {
       "server": "time.windows.com",
       "sample": 1,
       "ok": true,
-      "rtt_ms": 27.177274999999668,
-      "offset_ms": -0.1876354217529297,
+      "rtt_ms": 27.012826999992967,
+      "offset_ms": 1.4159679412841797,
       "stratum": 4,
       "error_kind": null,
       "detail": "NTP response; 168.61.215.74"
@@ -978,8 +978,8 @@
       "server": "time.windows.com",
       "sample": 2,
       "ok": true,
-      "rtt_ms": 27.140119999998547,
-      "offset_ms": -0.38933753967285156,
+      "rtt_ms": 27.38430299999095,
+      "offset_ms": 1.3866424560546875,
       "stratum": 4,
       "error_kind": null,
       "detail": "NTP response; 168.61.215.74"
@@ -988,8 +988,8 @@
       "server": "time.windows.com",
       "sample": 3,
       "ok": true,
-      "rtt_ms": 30.423924000004376,
-      "offset_ms": 1.4325380325317383,
+      "rtt_ms": 29.687566000006882,
+      "offset_ms": 2.7905702590942383,
       "stratum": 4,
       "error_kind": null,
       "detail": "NTP response; 168.61.215.74"
@@ -1028,8 +1028,8 @@
       "server": "time1.facebook.com",
       "sample": 1,
       "ok": true,
-      "rtt_ms": 11.363365999997654,
-      "offset_ms": -0.5573034286499023,
+      "rtt_ms": 11.34939899998244,
+      "offset_ms": 1.019120216369629,
       "stratum": 1,
       "error_kind": null,
       "detail": "NTP response; 129.134.28.123"
@@ -1038,8 +1038,8 @@
       "server": "time1.facebook.com",
       "sample": 2,
       "ok": true,
-      "rtt_ms": 11.4599699999971,
-      "offset_ms": -0.5630254745483398,
+      "rtt_ms": 11.186540000011291,
+      "offset_ms": 1.1522769927978516,
       "stratum": 1,
       "error_kind": null,
       "detail": "NTP response; 129.134.28.123"
@@ -1048,8 +1048,8 @@
       "server": "time1.facebook.com",
       "sample": 3,
       "ok": true,
-      "rtt_ms": 11.562001999998017,
-      "offset_ms": -0.7032155990600586,
+      "rtt_ms": 11.421378999983745,
+      "offset_ms": 1.0033845901489258,
       "stratum": 1,
       "error_kind": null,
       "detail": "NTP response; 129.134.28.123"
@@ -1058,8 +1058,8 @@
       "server": "time1.google.com",
       "sample": 1,
       "ok": true,
-      "rtt_ms": 8.032802000002448,
-      "offset_ms": 0.8938312530517578,
+      "rtt_ms": 6.349768999996286,
+      "offset_ms": 1.1202096939086914,
       "stratum": 1,
       "error_kind": null,
       "detail": "NTP response; 216.239.35.0"
@@ -1068,8 +1068,8 @@
       "server": "time1.google.com",
       "sample": 2,
       "ok": true,
-      "rtt_ms": 6.41421000000264,
-      "offset_ms": -0.2065896987915039,
+      "rtt_ms": 6.07125000001929,
+      "offset_ms": 1.3030767440795898,
       "stratum": 1,
       "error_kind": null,
       "detail": "NTP response; 216.239.35.0"
@@ -1078,8 +1078,8 @@
       "server": "time1.google.com",
       "sample": 3,
       "ok": true,
-      "rtt_ms": 6.250366000003282,
-      "offset_ms": -0.209808349609375,
+      "rtt_ms": 5.699784000000818,
+      "offset_ms": 1.2489557266235352,
       "stratum": 1,
       "error_kind": null,
       "detail": "NTP response; 216.239.35.0"
@@ -1118,8 +1118,8 @@
       "server": "time2.facebook.com",
       "sample": 1,
       "ok": true,
-      "rtt_ms": 94.64907499999953,
-      "offset_ms": -10.228991508483887,
+      "rtt_ms": 97.73174200000767,
+      "offset_ms": -10.424017906188965,
       "stratum": 1,
       "error_kind": null,
       "detail": "NTP response; 129.134.29.123"
@@ -1128,8 +1128,8 @@
       "server": "time2.facebook.com",
       "sample": 2,
       "ok": true,
-      "rtt_ms": 92.34664399999559,
-      "offset_ms": -9.215831756591797,
+      "rtt_ms": 93.5070410000094,
+      "offset_ms": -8.191227912902832,
       "stratum": 1,
       "error_kind": null,
       "detail": "NTP response; 129.134.29.123"
@@ -1138,8 +1138,8 @@
       "server": "time2.facebook.com",
       "sample": 3,
       "ok": true,
-      "rtt_ms": 94.92924399999936,
-      "offset_ms": -10.830163955688477,
+      "rtt_ms": 95.3029039999933,
+      "offset_ms": -9.230494499206543,
       "stratum": 1,
       "error_kind": null,
       "detail": "NTP response; 129.134.29.123"
@@ -1148,8 +1148,8 @@
       "server": "time2.google.com",
       "sample": 1,
       "ok": true,
-      "rtt_ms": 5.976097000001346,
-      "offset_ms": -0.4572868347167969,
+      "rtt_ms": 6.199690000016744,
+      "offset_ms": 1.1917352676391602,
       "stratum": 1,
       "error_kind": null,
       "detail": "NTP response; 216.239.35.4"
@@ -1158,8 +1158,8 @@
       "server": "time2.google.com",
       "sample": 2,
       "ok": true,
-      "rtt_ms": 6.202293999997721,
-      "offset_ms": -0.2231597900390625,
+      "rtt_ms": 6.2411810000071455,
+      "offset_ms": 1.1347532272338867,
       "stratum": 1,
       "error_kind": null,
       "detail": "NTP response; 216.239.35.4"
@@ -1168,8 +1168,8 @@
       "server": "time2.google.com",
       "sample": 3,
       "ok": true,
-      "rtt_ms": 6.343403999998998,
-      "offset_ms": -0.3981590270996094,
+      "rtt_ms": 5.885292000016307,
+      "offset_ms": 1.2542009353637695,
       "stratum": 1,
       "error_kind": null,
       "detail": "NTP response; 216.239.35.4"
@@ -1208,8 +1208,8 @@
       "server": "time3.facebook.com",
       "sample": 1,
       "ok": true,
-      "rtt_ms": 5.72126699999842,
-      "offset_ms": -0.22423267364501953,
+      "rtt_ms": 5.162698999981785,
+      "offset_ms": 1.3654232025146484,
       "stratum": 1,
       "error_kind": null,
       "detail": "NTP response; 129.134.25.123"
@@ -1218,8 +1218,8 @@
       "server": "time3.facebook.com",
       "sample": 2,
       "ok": true,
-      "rtt_ms": 5.237145999998916,
-      "offset_ms": -0.2129077911376953,
+      "rtt_ms": 5.102907000008372,
+      "offset_ms": 1.2477636337280273,
       "stratum": 1,
       "error_kind": null,
       "detail": "NTP response; 129.134.25.123"
@@ -1228,8 +1228,8 @@
       "server": "time3.facebook.com",
       "sample": 3,
       "ok": true,
-      "rtt_ms": 5.181221999997376,
-      "offset_ms": -0.2923011779785156,
+      "rtt_ms": 5.315727999999353,
+      "offset_ms": 1.4629364013671875,
       "stratum": 1,
       "error_kind": null,
       "detail": "NTP response; 129.134.25.123"
@@ -1238,8 +1238,8 @@
       "server": "time3.google.com",
       "sample": 1,
       "ok": true,
-      "rtt_ms": 6.136336000004405,
-      "offset_ms": -0.3876686096191406,
+      "rtt_ms": 6.140940000022965,
+      "offset_ms": 1.3927221298217773,
       "stratum": 1,
       "error_kind": null,
       "detail": "NTP response; 216.239.35.8"
@@ -1248,8 +1248,8 @@
       "server": "time3.google.com",
       "sample": 2,
       "ok": true,
-      "rtt_ms": 6.14317499999828,
-      "offset_ms": -0.3104209899902344,
+      "rtt_ms": 6.5564780000215706,
+      "offset_ms": 1.0509490966796875,
       "stratum": 1,
       "error_kind": null,
       "detail": "NTP response; 216.239.35.8"
@@ -1258,8 +1258,8 @@
       "server": "time3.google.com",
       "sample": 3,
       "ok": true,
-      "rtt_ms": 6.144958000000145,
-      "offset_ms": -0.2498626708984375,
+      "rtt_ms": 5.934953999997106,
+      "offset_ms": 1.326441764831543,
       "stratum": 1,
       "error_kind": null,
       "detail": "NTP response; 216.239.35.8"
@@ -1298,8 +1298,8 @@
       "server": "time4.facebook.com",
       "sample": 1,
       "ok": true,
-      "rtt_ms": 16.583375999999816,
-      "offset_ms": -0.9083747863769531,
+      "rtt_ms": 16.761215000002494,
+      "offset_ms": 0.5044937133789062,
       "stratum": 1,
       "error_kind": null,
       "detail": "NTP response; 129.134.26.123"
@@ -1308,8 +1308,8 @@
       "server": "time4.facebook.com",
       "sample": 2,
       "ok": true,
-      "rtt_ms": 17.301125999999556,
-      "offset_ms": -1.1162757873535156,
+      "rtt_ms": 16.42752399999381,
+      "offset_ms": 0.6508827209472656,
       "stratum": 1,
       "error_kind": null,
       "detail": "NTP response; 129.134.26.123"
@@ -1318,8 +1318,8 @@
       "server": "time4.facebook.com",
       "sample": 3,
       "ok": true,
-      "rtt_ms": 16.348735999997643,
-      "offset_ms": -0.8449554443359375,
+      "rtt_ms": 16.534473999996635,
+      "offset_ms": 0.6448030471801758,
       "stratum": 1,
       "error_kind": null,
       "detail": "NTP response; 129.134.26.123"
@@ -1328,8 +1328,8 @@
       "server": "time4.google.com",
       "sample": 1,
       "ok": true,
-      "rtt_ms": 6.981762000002334,
-      "offset_ms": -0.6639957427978516,
+      "rtt_ms": 5.508125000005748,
+      "offset_ms": 1.2627840042114258,
       "stratum": 1,
       "error_kind": null,
       "detail": "NTP response; 216.239.35.12"
@@ -1338,8 +1338,8 @@
       "server": "time4.google.com",
       "sample": 2,
       "ok": true,
-      "rtt_ms": 6.634517999998479,
-      "offset_ms": -0.32913684844970703,
+      "rtt_ms": 6.142001999990043,
+      "offset_ms": 1.289963722229004,
       "stratum": 1,
       "error_kind": null,
       "detail": "NTP response; 216.239.35.12"
@@ -1348,8 +1348,8 @@
       "server": "time4.google.com",
       "sample": 3,
       "ok": true,
-      "rtt_ms": 5.888901000005831,
-      "offset_ms": -0.20384788513183594,
+      "rtt_ms": 5.90240300002165,
+      "offset_ms": 1.3322830200195312,
       "stratum": 1,
       "error_kind": null,
       "detail": "NTP response; 216.239.35.12"
@@ -1388,8 +1388,8 @@
       "server": "time5.facebook.com",
       "sample": 1,
       "ok": true,
-      "rtt_ms": 5.4721549999996455,
-      "offset_ms": -0.15807151794433594,
+      "rtt_ms": 5.598055000007207,
+      "offset_ms": 1.2786388397216797,
       "stratum": 1,
       "error_kind": null,
       "detail": "NTP response; 129.134.27.123"
@@ -1398,8 +1398,8 @@
       "server": "time5.facebook.com",
       "sample": 2,
       "ok": true,
-      "rtt_ms": 9.147392999999227,
-      "offset_ms": -1.923203468322754,
+      "rtt_ms": 5.818836999992527,
+      "offset_ms": 1.2044906616210938,
       "stratum": 1,
       "error_kind": null,
       "detail": "NTP response; 129.134.27.123"
@@ -1408,8 +1408,8 @@
       "server": "time5.facebook.com",
       "sample": 3,
       "ok": true,
-      "rtt_ms": 5.703820999997333,
-      "offset_ms": -0.1881122589111328,
+      "rtt_ms": 5.347911999990629,
+      "offset_ms": 1.3791322708129883,
       "stratum": 1,
       "error_kind": null,
       "detail": "NTP response; 129.134.27.123"
@@ -1507,360 +1507,360 @@
   ],
   "ranked_summary": [
     {
-      "server": "time3.facebook.com",
-      "score_ms": 5.376,
-      "median_rtt_ms": 5.237,
-      "rtt_jitter_ms": 0.242,
-      "median_offset_ms": -0.224,
-      "successes": 3,
-      "attempts": 3
-    },
-    {
-      "server": "0.amazon.pool.ntp.org",
-      "score_ms": 5.416,
-      "median_rtt_ms": 5.317,
-      "rtt_jitter_ms": 0.113,
-      "median_offset_ms": 2.16,
-      "successes": 3,
-      "attempts": 3
-    },
-    {
       "server": "time-ios.apple.com",
-      "score_ms": 5.57,
-      "median_rtt_ms": 5.034,
-      "rtt_jitter_ms": 0.698,
-      "median_offset_ms": -0.401,
+      "score_ms": 5.078,
+      "median_rtt_ms": 5.018,
+      "rtt_jitter_ms": 0.083,
+      "median_offset_ms": 1.305,
       "successes": 3,
       "attempts": 3
     },
     {
-      "server": "time.aws.com",
-      "score_ms": 5.816,
-      "median_rtt_ms": 5.693,
-      "rtt_jitter_ms": 0.171,
-      "median_offset_ms": -0.166,
-      "successes": 3,
-      "attempts": 3
-    },
-    {
-      "server": "time.cloudflare.com",
-      "score_ms": 6.049,
-      "median_rtt_ms": 5.673,
-      "rtt_jitter_ms": 0.388,
-      "median_offset_ms": -0.335,
-      "successes": 3,
-      "attempts": 3
-    },
-    {
-      "server": "time3.google.com",
-      "score_ms": 6.173,
-      "median_rtt_ms": 6.143,
-      "rtt_jitter_ms": 0.004,
-      "median_offset_ms": -0.31,
-      "successes": 3,
-      "attempts": 3
-    },
-    {
-      "server": "time2.google.com",
-      "score_ms": 6.328,
-      "median_rtt_ms": 6.202,
-      "rtt_jitter_ms": 0.151,
-      "median_offset_ms": -0.398,
-      "successes": 3,
-      "attempts": 3
-    },
-    {
-      "server": "time.google.com",
-      "score_ms": 6.445,
-      "median_rtt_ms": 6.272,
-      "rtt_jitter_ms": 0.325,
-      "median_offset_ms": -0.362,
-      "successes": 3,
-      "attempts": 3
-    },
-    {
-      "server": "time-macos.apple.com",
-      "score_ms": 6.596,
-      "median_rtt_ms": 5.045,
-      "rtt_jitter_ms": 3.051,
-      "median_offset_ms": -0.384,
+      "server": "time3.facebook.com",
+      "score_ms": 5.251,
+      "median_rtt_ms": 5.163,
+      "rtt_jitter_ms": 0.09,
+      "median_offset_ms": 1.365,
       "successes": 3,
       "attempts": 3
     },
     {
       "server": "time5.facebook.com",
-      "score_ms": 6.957,
-      "median_rtt_ms": 5.704,
-      "rtt_jitter_ms": 1.681,
-      "median_offset_ms": -0.188,
+      "score_ms": 5.73,
+      "median_rtt_ms": 5.598,
+      "rtt_jitter_ms": 0.192,
+      "median_offset_ms": 1.279,
       "successes": 3,
       "attempts": 3
     },
     {
-      "server": "time4.google.com",
-      "score_ms": 6.96,
-      "median_rtt_ms": 6.635,
-      "rtt_jitter_ms": 0.456,
-      "median_offset_ms": -0.329,
-      "successes": 3,
-      "attempts": 3
-    },
-    {
-      "server": "time1.google.com",
-      "score_ms": 7.076,
-      "median_rtt_ms": 6.414,
-      "rtt_jitter_ms": 0.804,
-      "median_offset_ms": -0.207,
+      "server": "time.cloudflare.com",
+      "score_ms": 5.749,
+      "median_rtt_ms": 5.603,
+      "rtt_jitter_ms": 0.152,
+      "median_offset_ms": 1.366,
       "successes": 3,
       "attempts": 3
     },
     {
       "server": "time.android.com",
-      "score_ms": 7.61,
-      "median_rtt_ms": 6.268,
-      "rtt_jitter_ms": 1.797,
-      "median_offset_ms": -0.418,
+      "score_ms": 5.829,
+      "median_rtt_ms": 5.774,
+      "rtt_jitter_ms": 0.042,
+      "median_offset_ms": 1.322,
       "successes": 3,
       "attempts": 3
     },
     {
-      "server": "time.euro.apple.com",
-      "score_ms": 11.176,
-      "median_rtt_ms": 11.142,
-      "rtt_jitter_ms": 0.05,
-      "median_offset_ms": -0.43,
+      "server": "time.aws.com",
+      "score_ms": 6.004,
+      "median_rtt_ms": 5.838,
+      "rtt_jitter_ms": 0.229,
+      "median_offset_ms": 1.612,
       "successes": 3,
       "attempts": 3
     },
     {
-      "server": "2.amazon.pool.ntp.org",
-      "score_ms": 11.237,
-      "median_rtt_ms": 11.13,
-      "rtt_jitter_ms": 0.152,
-      "median_offset_ms": 3.822,
+      "server": "time4.google.com",
+      "score_ms": 6.047,
+      "median_rtt_ms": 5.902,
+      "rtt_jitter_ms": 0.261,
+      "median_offset_ms": 1.29,
       "successes": 3,
       "attempts": 3
     },
     {
-      "server": "time1.facebook.com",
-      "score_ms": 11.534,
-      "median_rtt_ms": 11.46,
-      "rtt_jitter_ms": 0.081,
-      "median_offset_ms": -0.563,
+      "server": "time1.google.com",
+      "score_ms": 6.243,
+      "median_rtt_ms": 6.071,
+      "rtt_jitter_ms": 0.266,
+      "median_offset_ms": 1.249,
       "successes": 3,
       "attempts": 3
     },
     {
-      "server": "time.apple.com",
-      "score_ms": 11.551,
-      "median_rtt_ms": 11.464,
-      "rtt_jitter_ms": 0.106,
-      "median_offset_ms": -0.423,
+      "server": "time2.google.com",
+      "score_ms": 6.304,
+      "median_rtt_ms": 6.2,
+      "rtt_jitter_ms": 0.159,
+      "median_offset_ms": 1.192,
       "successes": 3,
       "attempts": 3
     },
     {
-      "server": "time.facebook.com",
-      "score_ms": 11.596,
-      "median_rtt_ms": 11.557,
-      "rtt_jitter_ms": 0.058,
-      "median_offset_ms": -0.533,
+      "server": "time3.google.com",
+      "score_ms": 6.344,
+      "median_rtt_ms": 6.141,
+      "rtt_jitter_ms": 0.258,
+      "median_offset_ms": 1.326,
       "successes": 3,
       "attempts": 3
     },
     {
-      "server": "time4.facebook.com",
-      "score_ms": 16.844,
-      "median_rtt_ms": 16.583,
-      "rtt_jitter_ms": 0.405,
-      "median_offset_ms": -0.908,
-      "successes": 3,
-      "attempts": 3
-    },
-    {
-      "server": "time-b-g.nist.gov",
-      "score_ms": 17.56,
-      "median_rtt_ms": 17.527,
-      "rtt_jitter_ms": 0.051,
-      "median_offset_ms": -1.42,
-      "successes": 3,
-      "attempts": 3
-    },
-    {
-      "server": "time-c-g.nist.gov",
-      "score_ms": 17.823,
-      "median_rtt_ms": 17.716,
-      "rtt_jitter_ms": 0.084,
-      "median_offset_ms": -1.467,
-      "successes": 3,
-      "attempts": 3
-    },
-    {
-      "server": "time-e-g.nist.gov",
-      "score_ms": 18.36,
-      "median_rtt_ms": 18.249,
-      "rtt_jitter_ms": 0.112,
-      "median_offset_ms": -1.255,
-      "successes": 3,
-      "attempts": 3
-    },
-    {
-      "server": "time-a-g.nist.gov",
-      "score_ms": 18.951,
-      "median_rtt_ms": 17.979,
-      "rtt_jitter_ms": 1.264,
-      "median_offset_ms": -1.378,
-      "successes": 3,
-      "attempts": 3
-    },
-    {
-      "server": "time-d-g.nist.gov",
-      "score_ms": 19.295,
-      "median_rtt_ms": 17.685,
-      "rtt_jitter_ms": 2.166,
-      "median_offset_ms": -1.431,
-      "successes": 3,
-      "attempts": 3
-    },
-    {
-      "server": "amazon.pool.ntp.org",
-      "score_ms": 24.085,
-      "median_rtt_ms": 24.047,
-      "rtt_jitter_ms": 0.022,
-      "median_offset_ms": 0.595,
-      "successes": 3,
-      "attempts": 3
-    },
-    {
-      "server": "time.windows.com",
-      "score_ms": 28.355,
-      "median_rtt_ms": 27.177,
-      "rtt_jitter_ms": 1.539,
-      "median_offset_ms": -0.188,
-      "successes": 3,
-      "attempts": 3
-    },
-    {
-      "server": "time.nist.gov",
-      "score_ms": 47.201,
-      "median_rtt_ms": 47.166,
-      "rtt_jitter_ms": 0.046,
-      "median_offset_ms": -2.062,
-      "successes": 3,
-      "attempts": 3
-    },
-    {
-      "server": "time-e-b.nist.gov",
-      "score_ms": 47.254,
-      "median_rtt_ms": 47.183,
-      "rtt_jitter_ms": 0.081,
-      "median_offset_ms": -1.789,
-      "successes": 3,
-      "attempts": 3
-    },
-    {
-      "server": "time-d-b.nist.gov",
-      "score_ms": 47.275,
-      "median_rtt_ms": 46.948,
-      "rtt_jitter_ms": 0.4,
-      "median_offset_ms": -1.812,
-      "successes": 3,
-      "attempts": 3
-    },
-    {
-      "server": "time-c-wwv.nist.gov",
-      "score_ms": 47.277,
-      "median_rtt_ms": 47.227,
-      "rtt_jitter_ms": 0.079,
-      "median_offset_ms": -1.906,
-      "successes": 3,
-      "attempts": 3
-    },
-    {
-      "server": "time-b-b.nist.gov",
-      "score_ms": 47.398,
-      "median_rtt_ms": 47.304,
-      "rtt_jitter_ms": 0.137,
-      "median_offset_ms": -1.911,
-      "successes": 3,
-      "attempts": 3
-    },
-    {
-      "server": "time-a-b.nist.gov",
-      "score_ms": 47.482,
-      "median_rtt_ms": 47.326,
-      "rtt_jitter_ms": 0.218,
-      "median_offset_ms": -1.866,
-      "successes": 3,
-      "attempts": 3
-    },
-    {
-      "server": "time-d-wwv.nist.gov",
-      "score_ms": 48.135,
-      "median_rtt_ms": 47.493,
-      "rtt_jitter_ms": 0.846,
-      "median_offset_ms": -1.988,
-      "successes": 3,
-      "attempts": 3
-    },
-    {
-      "server": "time-a-wwv.nist.gov",
-      "score_ms": 48.179,
-      "median_rtt_ms": 47.183,
-      "rtt_jitter_ms": 1.343,
-      "median_offset_ms": -2.188,
-      "successes": 3,
-      "attempts": 3
-    },
-    {
-      "server": "time-b-wwv.nist.gov",
-      "score_ms": 48.767,
-      "median_rtt_ms": 47.5,
-      "rtt_jitter_ms": 1.658,
-      "median_offset_ms": -1.851,
-      "successes": 3,
-      "attempts": 3
-    },
-    {
-      "server": "time-c-b.nist.gov",
-      "score_ms": 49.478,
-      "median_rtt_ms": 48.77,
-      "rtt_jitter_ms": 0.914,
-      "median_offset_ms": -1.018,
-      "successes": 3,
-      "attempts": 3
-    },
-    {
-      "server": "3.amazon.pool.ntp.org",
-      "score_ms": 64.775,
-      "median_rtt_ms": 63.318,
-      "rtt_jitter_ms": 1.907,
-      "median_offset_ms": -2.82,
+      "server": "time.google.com",
+      "score_ms": 6.684,
+      "median_rtt_ms": 6.492,
+      "rtt_jitter_ms": 0.257,
+      "median_offset_ms": 1.308,
       "successes": 3,
       "attempts": 3
     },
     {
       "server": "1.amazon.pool.ntp.org",
-      "score_ms": 72.615,
-      "median_rtt_ms": 71.116,
-      "rtt_jitter_ms": 2.027,
-      "median_offset_ms": -0.274,
+      "score_ms": 11.074,
+      "median_rtt_ms": 10.981,
+      "rtt_jitter_ms": 0.13,
+      "median_offset_ms": -0.577,
+      "successes": 3,
+      "attempts": 3
+    },
+    {
+      "server": "time.euro.apple.com",
+      "score_ms": 11.092,
+      "median_rtt_ms": 11.016,
+      "rtt_jitter_ms": 0.103,
+      "median_offset_ms": 1.204,
+      "successes": 3,
+      "attempts": 3
+    },
+    {
+      "server": "time.apple.com",
+      "score_ms": 11.157,
+      "median_rtt_ms": 11.093,
+      "rtt_jitter_ms": 0.09,
+      "median_offset_ms": 1.202,
+      "successes": 3,
+      "attempts": 3
+    },
+    {
+      "server": "time-macos.apple.com",
+      "score_ms": 11.321,
+      "median_rtt_ms": 11.181,
+      "rtt_jitter_ms": 0.228,
+      "median_offset_ms": 1.251,
+      "successes": 3,
+      "attempts": 3
+    },
+    {
+      "server": "time1.facebook.com",
+      "score_ms": 11.432,
+      "median_rtt_ms": 11.349,
+      "rtt_jitter_ms": 0.098,
+      "median_offset_ms": 1.019,
+      "successes": 3,
+      "attempts": 3
+    },
+    {
+      "server": "time4.facebook.com",
+      "score_ms": 16.638,
+      "median_rtt_ms": 16.534,
+      "rtt_jitter_ms": 0.139,
+      "median_offset_ms": 0.645,
+      "successes": 3,
+      "attempts": 3
+    },
+    {
+      "server": "amazon.pool.ntp.org",
+      "score_ms": 16.979,
+      "median_rtt_ms": 16.931,
+      "rtt_jitter_ms": 0.07,
+      "median_offset_ms": 4.823,
+      "successes": 3,
+      "attempts": 3
+    },
+    {
+      "server": "time-d-g.nist.gov",
+      "score_ms": 17.656,
+      "median_rtt_ms": 17.55,
+      "rtt_jitter_ms": 0.15,
+      "median_offset_ms": 0.109,
+      "successes": 3,
+      "attempts": 3
+    },
+    {
+      "server": "time-e-g.nist.gov",
+      "score_ms": 17.67,
+      "median_rtt_ms": 17.633,
+      "rtt_jitter_ms": 0.019,
+      "median_offset_ms": 0.234,
+      "successes": 3,
+      "attempts": 3
+    },
+    {
+      "server": "time-c-g.nist.gov",
+      "score_ms": 17.683,
+      "median_rtt_ms": 17.521,
+      "rtt_jitter_ms": 0.282,
+      "median_offset_ms": 0.2,
+      "successes": 3,
+      "attempts": 3
+    },
+    {
+      "server": "time-a-g.nist.gov",
+      "score_ms": 17.732,
+      "median_rtt_ms": 17.615,
+      "rtt_jitter_ms": 0.166,
+      "median_offset_ms": 0.16,
+      "successes": 3,
+      "attempts": 3
+    },
+    {
+      "server": "time-b-g.nist.gov",
+      "score_ms": 17.735,
+      "median_rtt_ms": 17.634,
+      "rtt_jitter_ms": 0.066,
+      "median_offset_ms": 0.108,
+      "successes": 3,
+      "attempts": 3
+    },
+    {
+      "server": "time.windows.com",
+      "score_ms": 28.303,
+      "median_rtt_ms": 27.384,
+      "rtt_jitter_ms": 1.183,
+      "median_offset_ms": 1.416,
+      "successes": 3,
+      "attempts": 3
+    },
+    {
+      "server": "2.amazon.pool.ntp.org",
+      "score_ms": 45.829,
+      "median_rtt_ms": 45.315,
+      "rtt_jitter_ms": 0.606,
+      "median_offset_ms": -4.532,
+      "successes": 3,
+      "attempts": 3
+    },
+    {
+      "server": "time-d-b.nist.gov",
+      "score_ms": 46.835,
+      "median_rtt_ms": 46.759,
+      "rtt_jitter_ms": 0.101,
+      "median_offset_ms": -0.24,
+      "successes": 3,
+      "attempts": 3
+    },
+    {
+      "server": "time-a-b.nist.gov",
+      "score_ms": 46.903,
+      "median_rtt_ms": 46.802,
+      "rtt_jitter_ms": 0.108,
+      "median_offset_ms": -0.194,
+      "successes": 3,
+      "attempts": 3
+    },
+    {
+      "server": "time-b-b.nist.gov",
+      "score_ms": 47.063,
+      "median_rtt_ms": 46.966,
+      "rtt_jitter_ms": 0.141,
+      "median_offset_ms": -0.211,
+      "successes": 3,
+      "attempts": 3
+    },
+    {
+      "server": "time-c-b.nist.gov",
+      "score_ms": 47.082,
+      "median_rtt_ms": 46.972,
+      "rtt_jitter_ms": 0.171,
+      "median_offset_ms": -0.248,
+      "successes": 3,
+      "attempts": 3
+    },
+    {
+      "server": "time-b-wwv.nist.gov",
+      "score_ms": 47.21,
+      "median_rtt_ms": 47.145,
+      "rtt_jitter_ms": 0.074,
+      "median_offset_ms": -0.46,
+      "successes": 3,
+      "attempts": 3
+    },
+    {
+      "server": "time-a-wwv.nist.gov",
+      "score_ms": 47.27,
+      "median_rtt_ms": 47.062,
+      "rtt_jitter_ms": 0.314,
+      "median_offset_ms": -0.444,
+      "successes": 3,
+      "attempts": 3
+    },
+    {
+      "server": "time.nist.gov",
+      "score_ms": 47.298,
+      "median_rtt_ms": 47.237,
+      "rtt_jitter_ms": 0.062,
+      "median_offset_ms": -0.256,
+      "successes": 3,
+      "attempts": 3
+    },
+    {
+      "server": "time-c-wwv.nist.gov",
+      "score_ms": 47.416,
+      "median_rtt_ms": 47.131,
+      "rtt_jitter_ms": 0.425,
+      "median_offset_ms": -0.397,
+      "successes": 3,
+      "attempts": 3
+    },
+    {
+      "server": "time-d-wwv.nist.gov",
+      "score_ms": 47.59,
+      "median_rtt_ms": 47.331,
+      "rtt_jitter_ms": 0.376,
+      "median_offset_ms": -0.527,
+      "successes": 3,
+      "attempts": 3
+    },
+    {
+      "server": "time-e-b.nist.gov",
+      "score_ms": 47.853,
+      "median_rtt_ms": 47.068,
+      "rtt_jitter_ms": 1.023,
+      "median_offset_ms": -0.399,
+      "successes": 3,
+      "attempts": 3
+    },
+    {
+      "server": "3.amazon.pool.ntp.org",
+      "score_ms": 58.981,
+      "median_rtt_ms": 58.899,
+      "rtt_jitter_ms": 0.105,
+      "median_offset_ms": 1.375,
+      "successes": 3,
+      "attempts": 3
+    },
+    {
+      "server": "0.amazon.pool.ntp.org",
+      "score_ms": 62.86,
+      "median_rtt_ms": 61.553,
+      "rtt_jitter_ms": 1.748,
+      "median_offset_ms": 1.009,
       "successes": 3,
       "attempts": 3
     },
     {
       "server": "time2.facebook.com",
-      "score_ms": 95.561,
-      "median_rtt_ms": 94.649,
-      "rtt_jitter_ms": 1.157,
-      "median_offset_ms": -10.229,
+      "score_ms": 96.625,
+      "median_rtt_ms": 95.303,
+      "rtt_jitter_ms": 1.731,
+      "median_offset_ms": -9.23,
+      "successes": 3,
+      "attempts": 3
+    },
+    {
+      "server": "time.facebook.com",
+      "score_ms": 97.239,
+      "median_rtt_ms": 93.28,
+      "rtt_jitter_ms": 5.261,
+      "median_offset_ms": -8.221,
       "successes": 3,
       "attempts": 3
     }
   ],
-  "generated_at": "2026-12-24T23:00:24.044731+00:00",
+  "generated_at": "2026-12-25T06:15:14.443171+00:00",
   "commit": "fa40122",
-  "workflow_run_id": "51682607749",
+  "workflow_run_id": "51737930679",
   "repository": "avangardistic/chronos-bench",
   "snapshot_sha": "fa40122cde462e483985a950f844506e0f06e20c"
 }
